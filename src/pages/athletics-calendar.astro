@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import CalendarWidget from '../components/CalendarWidget.astro';
+import Subfooter from '../components/Subfooter.astro';
+import { ATHLETICS_CALENDAR_EVENTS } from '../data/home';
+---
+
+<BaseLayout title="Athletics Calendar | Bishop Foley Catholic High School">
+  <PageBanner
+    title="Athletics Calendar"
+    description="Venture athletic schedules, varsity games, and tournament events at Bishop Foley Catholic High School."
+    background="/images/cache/e9b3ccc0068136dacd3707de87981dbc.jpg"
+  />
+
+  <div class="mwPageBlock Include">
+    <div class="blockContents">
+      <div class="contentArea contentAreaLarge _bg-black content-style" style="padding: 40px 0 20px;">
+        <div class="container">
+          <p style="text-align: center; color: #eaeaea; max-width: 720px; margin: 0 auto;">
+            For official daily game scores, rosters, and field locations, visit <a href="https://www.bfcathletics.com/" target="_blank" rel="noopener noreferrer" style="color: #D59F0F; font-weight: 700;">bfcathletics.com</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mwPageBlock Include">
+    <div class="blockContents">
+      <div class="contentArea contentAreaLarge _bg-white content-style">
+        <div class="container">
+          <h2 style="text-align: center; margin-bottom: 12px;">Upcoming Venture Athletics Schedule</h2>
+          <p style="text-align: center; color: #555; margin-bottom: 28px;">
+            Volleyball, Football, Boys Soccer, Cross Country, and Varsity matchups.
+          </p>
+          <CalendarWidget title="Athletics Calendar" events={ATHLETICS_CALENDAR_EVENTS} />
+          <div class="_mt-30 _d-flex _justify-content-center _flex-wrap" style="gap: 14px;">
+            <a href="/athletics" class="btn btnYellow btnRounded medium">Explore Venture Athletics</a>
+            <a href="/calendar" class="btn btnYellow btnOutline btnRounded medium">View Combined School &amp; Athletics Calendar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Subfooter variant="general" />
+</BaseLayout>

@@ -18,7 +18,7 @@ interface PageEntry {
 }
 
 export function getStaticPaths() {
-  const reserved = new Set(['', 'calendar', 'contact-us', 'search', 'support', 'admissions-portal']);
+  const reserved = new Set(['', 'calendar', 'athletics-calendar', 'contact-us', 'search', 'support', 'admissions-portal']);
   const paths: { params: { slug: string }; props: { pageData: PageEntry; routeSlug: string } }[] = [];
 
   for (const [slug, pageData] of Object.entries(subpagesRaw as Record<string, PageEntry>)) {

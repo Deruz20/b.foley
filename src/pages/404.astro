@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Subfooter from '../components/Subfooter.astro';
+---
+
+<BaseLayout title="Page Not Found | Bishop Foley Catholic High School">
+  <PageBanner
+    title="Page Not Found"
+    description="The requested page could not be found."
+    background="/images/cache/fef3945cf89db30cbc9c828ceb25588b.jpg"
+  />
+
+  <div class="contentArea contentAreaLarge _bg-white content-style">
+    <div class="contentAreaWrap">
+      <div class="container" style="text-align: center; max-width: 720px;">
+        <h2>Let’s get you back on track</h2>
+        <p class="_mb-30">
+          Use the menu above, search our directory, or return to the Bishop Foley Catholic homepage.
+        </p>
+        <div class="_d-flex _justify-content-center _flex-wrap" style="gap: 14px;">
+          <div class="btn btnYellow btnRounded">
+            <a href="/" class="medium">Return Home</a>
+          </div>
+          <div class="btn btnYellow btnOutline btnRounded">
+            <a href="/search" class="medium">Search BFC Directory</a>
+          </div>
+          <div class="btn btnHalfRoundBlack">
+            <a href="/contact-us" class="medium">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Subfooter variant="general" />
+
+  <script>
+    // Gracefully normalize mixed-case bookmark URLs (e.g. /Why-BFC -> /why-bfc)
+    const rawPath = window.location.pathname;
+    const lowerPath = rawPath.toLowerCase().replace(/\/+$/, '') || '/';
+    if (rawPath !== lowerPath) {
+      window.location.replace(lowerPath + window.location.search + window.location.hash);
+    }
+  </script>
+</BaseLayout>

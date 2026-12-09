@@ -13,92 +13,135 @@ import Subfooter from '../components/Subfooter.astro';
   <div class="contentArea contentAreaLarge _bg-white content-style">
     <div class="contentAreaWrap">
       <div class="container">
+        <h2>Contact Main Office</h2>
+        <div class="mwSpacer small hor"></div>
+
         <div class="twoCol row">
-          <div class="twoColLeft col-lg-5 _mb-30">
-            <h2>Contact Main Office</h2>
+          <div class="twoColLeft col-lg-4 _mb-30">
+            <div class="mwSpacer small hor"></div>
             <h3>How to Reach Us</h3>
             <p>
-              <strong>Bishop Foley Catholic High School</strong><br />
               32000 Campbell Rd<br />
               Madison Heights, MI 48071
             </p>
             <p>
-              <strong>Phone:</strong> <a href="tel:2485851210">(248) 585-1210</a><br />
-              <strong>Fax:</strong> (248) 585-3667<br />
-              <strong>Email:</strong> <a href="mailto:MainOffice@BishopFoley.org">MainOffice@BishopFoley.org</a>
+              Phone: <a href="tel:2485851210">(248) 585-1210</a><br />
+              Fax: (248) 585-3667
+            </p>
+            <p>
+              Email: <a href="mailto:mainoffice@bishopfoley.org">MainOffice@BishopFoley.org</a>
             </p>
             <hr />
-            <h4>Department Directory</h4>
+            <h4>Quick Links</h4>
             <p>
-              Looking for a specific teacher, counselor, or administrator? View our full <a href="/staff-directory">Staff Directory</a> or explore <a href="/attendance">Attendance &amp; Bell Schedule</a> information.
+              <a href="/staff-directory">Staff Directory</a> &nbsp;|&nbsp;
+              <a href="/attendance">Attendance</a> &nbsp;|&nbsp;
+              <a href="/visit-bfc">Visit BFC</a>
             </p>
           </div>
 
-          <div class="twoColRight col-lg-7">
-            <div class="lightGreyContent" style="padding: 40px;">
-              <h3>Get In Touch</h3>
-              <form id="contactUsForm" data-bfc-form="contact" method="post">
-                <div class="mwFormStatus" aria-live="polite"></div>
-                <table class="Dialog Tall">
-                  <tbody>
-                    <tr>
-                      <td>
-                        <label for="contact_name"><strong>Name *</strong></label>
-                        <div class="mwInput text">
-                          <input
-                            id="contact_name"
-                            type="text"
-                            name="contact_name"
-                            placeholder="Name *"
-                            class="mw"
-                            required
-                          />
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <label for="contact_email"><strong>Email *</strong></label>
-                        <div class="mwInput text">
-                          <input
-                            id="contact_email"
-                            type="email"
-                            name="email"
-                            placeholder="jsmith@gmail.com *"
-                            class="mw"
-                            required
-                          />
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <label for="contact_message"><strong>Message *</strong></label>
-                        <div class="mwInput textarea">
-                          <textarea
-                            id="contact_message"
-                            name="contact_message"
-                            rows="5"
-                            placeholder="How can we help you?"
-                            class="mw"
-                            style="padding: 10px 14px; border: 1px solid #ccc; border-radius: 4px; width: 100%;"
-                            required
-                          ></textarea>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <div class="mwInput button mwFormSubmit" style="margin-top: 12px;">
-                          <input type="submit" value="Send Message" class="btn btnYellow btnRounded medium" style="border: none; padding: 12px 28px; cursor: pointer; font-weight: 700;" />
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </form>
+          <div class="twoColRight col-lg-8 _mb-30">
+            <div class="Container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2940.2574441548413!2d-83.12452139999999!3d42.52858570000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8824c5a65553d83f%3A0x8be166c2de5e6c71!2s32000%20N%20Campbell%20Rd%2C%20Madison%20Heights%2C%20MI%2048071%2C%20USA!5e0!3m2!1sen!2sca!4v1663689614028!5m2!1sen!2sca"
+                title="Bishop Foley Catholic High School Campus Map"
+                width="100%"
+                height="450"
+                style="border: 1px solid #d9d9d9; background: #f2f4f7; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);"
+                allowfullscreen
+                loading="eager"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
           </div>
+        </div>
+
+        <div class="mwSpacer large hor">
+          <div class="mwDivider hor middle" style="width:100%;left:0%;"></div>
+        </div>
+
+        <div class="lightGreyContent" style="padding: 36px 40px; border-radius: 6px;">
+          <h3>Get In Touch</h3>
+          <form id="contactUsForm" data-bfc-form="contact" method="post">
+            <div class="mwFormStatus" aria-live="polite"></div>
+            <table class="Dialog Tall">
+              <tbody>
+                <tr>
+                  <th>Name:</th>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="mwInput text">
+                      <input
+                        id="contact_name"
+                        type="text"
+                        name="contact_name"
+                        title="Name"
+                        placeholder="Name *"
+                        class="mw"
+                        required
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th>Email:</th>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="mwInput text">
+                      <input
+                        id="contact_email"
+                        type="email"
+                        name="email"
+                        title="Email"
+                        placeholder="jsmith@gmail.com *"
+                        class="mw"
+                        required
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th>Message:</th>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="mwInput textarea">
+                      <textarea
+                        id="contact_message"
+                        name="contact_message"
+                        title="Message"
+                        rows="5"
+                        placeholder="How can we help you?"
+                        class="multiline mw"
+                        style="padding: 10px 14px; border: 1px solid #ccc; border-radius: 4px; width: 100%;"
+                        required
+                      ></textarea>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="mwInput button mwFormSubmit" style="margin-top: 12px;">
+                      <input
+                        type="submit"
+                        value="Submit"
+                        class="mwFormSubmit btn btnYellow btnRounded medium"
+                        style="border: none; padding: 12px 28px; cursor: pointer; font-weight: 700;"
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </form>
         </div>
       </div>
     </div>
