@@ -1,0 +1,87 @@
+---
+import { SUBFOOTER_DATA } from '../data/home';
+
+export interface Props {
+  variant?: 'home' | 'general';
+}
+
+const { variant = 'home' } = Astro.props;
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div class:list={['subfooter contentArea content-style', { subfooterContent: variant === 'general' }]}>
+      <div class="container">
+        <div class="mwPageArea">
+          <div class="mwPageBlock Include">
+            <div class="blockContents">
+              <div class="contentWidth content-style">
+                <div class="contentWidthWrap _mx-lg-auto _mx-auto" style="max-width: 870px;">
+                  <div class="mwPageArea">
+                    <div class="mwPageBlock Include">
+                      <div class="blockContents">
+                        <div class="decoration">
+                          <div class="decoLine _mx-auto _mb-30 _bg-secondary" style="width: 2px; height: 128.5px;"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mwPageBlock Spacer">
+                      <div class="blockContents">
+                        <div class="mwSpacer medium hor"></div>
+                      </div>
+                    </div>
+                    <div class="mwPageBlock Content">
+                      <div class="blockContents">
+                        <h2 style="text-align: center;">
+                          {SUBFOOTER_DATA.headingLine1}
+                          <br />
+                          {SUBFOOTER_DATA.headingLine2}
+                        </h2>
+                      </div>
+                    </div>
+                    <div class="mwPageBlock Include">
+                      <div class="blockContents">
+                        <div class="threeCol row">
+                          <div class="threeColItem col-lg-4 col-md-6">
+                            <div class="mwBtnCenter">
+                              <div class="btn btnYellow btnRounded">
+                                <a href={SUBFOOTER_DATA.primaryCta.href} class="medium">
+                                  {SUBFOOTER_DATA.primaryCta.label}
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="threeColItem col-lg-4 col-md-6">
+                            <div class="mwBtnCenter">
+                              <div class="btn btnYellow btnOutline btnRounded">
+                                <a href={SUBFOOTER_DATA.secondaryCta.href} class="medium">
+                                  {SUBFOOTER_DATA.secondaryCta.label}
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="threeColItem col-lg-4">
+                            <div class="mwBtnCenter">
+                              <div class="btn btnYellow btnOutline btnRounded">
+                                <a href={SUBFOOTER_DATA.tertiaryCta.href} class="medium">
+                                  {SUBFOOTER_DATA.tertiaryCta.label}
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="Clear"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="Clear"></div>
+        </div>
+      </div>
+      {variant === 'home' && <img src="/images/subfooter.png" alt="Bishop Foley Catholic crest skyline" />}
+    </div>
+  </div>
+</div>

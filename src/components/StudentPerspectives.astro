@@ -1,0 +1,84 @@
+---
+import { PERSPECTIVES_DATA } from '../data/home';
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div id="contentArea-MNB0HM" class="contentArea contentAreaLarge _bg-white content-style">
+      <div class="contentAreaWrap">
+        <div class="container">
+          <div class="mwPageArea">
+            <div class="mwPageBlock Content">
+              <div class="blockContents">
+                <h2 style="text-align: center;">{PERSPECTIVES_DATA.heading}</h2>
+              </div>
+            </div>
+
+            <div class="mwPageBlock Include">
+              <div class="blockContents">
+                <div class="threeCol row">
+                  {PERSPECTIVES_DATA.items.map((person, idx) => (
+                    <div class="threeColItem col-lg-4 col-md-6">
+                      <div class="mwPageArea">
+                        <div class="mwPageBlock Include">
+                          <div class="blockContents">
+                            <div
+                              class="animate aos-init"
+                              data-aos="fade-up"
+                              data-aos-duration="500"
+                              data-aos-delay={String(idx * 200)}
+                            >
+                              <div class="PerspectivesWrap" style={`background: url('${person.gif}') center center no-repeat; background-size: cover !important;`}>
+                                <div
+                                  class="PerspectivesShadow trans"
+                                  style={`background: url('${person.poster}') center center no-repeat; background-size: cover;`}
+                                >
+                                  <div class="PerspectivesInner trans">
+                                    <div class="PerspectivesBtn trans">
+                                      <a
+                                        href={person.mainVideo}
+                                        class="video-popup"
+                                        data-video-src={person.mainVideo}
+                                        data-video-title={`${person.title} — ${person.subtitle}`}
+                                        data-video-summary={person.topics[0].summary}
+                                        aria-label={`Play ${person.title} video`}
+                                      >
+                                        <img src="/images/play-button-large.png" alt="" aria-hidden="true" />
+                                      </a>
+                                    </div>
+                                    <h3>{person.title}</h3>
+                                    <h6>{person.subtitle}</h6>
+                                    {person.topics.map((topic) => (
+                                      <p>
+                                        <a
+                                          href={topic.videoUrl}
+                                          class="video-popup"
+                                          data-video-src={topic.videoUrl}
+                                          data-video-title={`${person.title}: ${topic.label}`}
+                                          data-video-summary={topic.summary}
+                                        >
+                                          {topic.label}
+                                        </a>
+                                      </p>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="Clear"></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div class="Clear"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,207 @@
+---
+import MegaMenu from './MegaMenu.astro';
+import MobileMenu from './MobileMenu.astro';
+import {
+  SITE_INFO,
+  CURRENT_FAMILIES_LINKS,
+  UTILITY_LEFT_LINKS,
+  UTILITY_RIGHT_LINKS,
+  HEADER_CTAS,
+  MEGA_MENUS,
+} from '../data/navigation';
+---
+
+<header id="headerArea">
+  <div class="mwPageBlock Include">
+    <div class="blockContents">
+      <div class="header headerTwo is-sticky">
+        <div class="headerWrap">
+          <MegaMenu />
+
+          <!-- Header Search Bar -->
+          <div class="headerSearchBar">
+            <div class="searchBar">
+              <div class="searchBarWrap">
+                <span class="fa fa-times searchBtn" role="button" tabindex="0" aria-label="Close search bar"></span>
+                <div class="searchBarForm">
+                  <form action="/search" method="GET">
+                    <input type="text" name="q" value="" placeholder="Search" aria-label="Search site" />
+                    <button type="submit">
+                      <i class="fa fa-search" aria-hidden="true"></i>
+                      <span class="_sr-only">Search</span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Utility Bar -->
+          <div class="headerUtilityBar">
+            <div class="utilityBar">
+              <div class="utilityBarWrap">
+                <!-- Utility Left -->
+                <div class="utilityBarLeft">
+                  <div class="utilityBarDropDown">
+                    <ul>
+                      <li>
+                        <a href="#current-families" aria-haspopup="true">
+                          <span class="fas fa-user" aria-hidden="true"></span> Current Families <span class="fas fa-caret-down" aria-hidden="true"></span>
+                        </a>
+                        <div class="utilDD">
+                          <div class="mwPageBlock Menu">
+                            <div class="blockContents">
+                              <ul>
+                                {CURRENT_FAMILIES_LINKS.map((link) => (
+                                  <li class="no-children">
+                                    <a
+                                      href={link.href}
+                                      target={link.target || '_self'}
+                                      rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
+                                    >
+                                      <span class="Title">{link.label}</span>
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="utilityBarItems">
+                    <div class="mwPageBlock Menu">
+                      <div class="blockContents">
+                        <ul>
+                          {UTILITY_LEFT_LINKS.map((link) => (
+                            <li class="no-children">
+                              <a
+                                href={link.href}
+                                target={link.target || '_self'}
+                                rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
+                              >
+                                <span class="Title">
+                                  {link.iconClass && <span class={link.iconClass} aria-hidden="true"></span>} {link.label}
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Utility Right -->
+                <div class="utilityBarRight">
+                  <div class="utilityBarMenu">
+                    <div class="mwPageBlock Menu">
+                      <div class="blockContents">
+                        <ul>
+                          {UTILITY_RIGHT_LINKS.map((link) => (
+                            <li class="no-children">
+                              <a
+                                href={link.href}
+                                target={link.target || '_self'}
+                                rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
+                              >
+                                <span class="Title">{link.label}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Main -->
+          <div class="headerMain">
+            <div class="headerMainLeft">
+              <div class="headerLogo trans">
+                <a href="/">
+                  <img src={SITE_INFO.logo} class="trans" title={SITE_INFO.schoolName} alt={SITE_INFO.schoolName} />
+                </a>
+              </div>
+            </div>
+
+            <div class="headerMainRight">
+              <nav class="headerMenu" aria-label="Main navigation">
+                <div class="Menu">
+                  <div class="blockContents">
+                    <ul>
+                      {MEGA_MENUS.map((panel) => (
+                        <li>
+                          <a href={panel.learnMoreHref} class={panel.triggerClass}>
+                            {panel.navLabel}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </nav>
+
+              <div class="utilityBarSearch">
+                <button class="searchBtn" type="button" aria-label="Toggle site search">
+                  <i class="fas fa-search" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div class="headerBtns">
+                <div class="mwPageBlock Button">
+                  <div class="blockContents">
+                    <div class="mwBtnCenter">
+                      <div class="btn btnHalfRoundYellow">
+                        <a href={HEADER_CTAS.apply.href} class="medium">{HEADER_CTAS.apply.label}</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mwPageBlock Button">
+                  <div class="blockContents">
+                    <div class="mwBtnCenter">
+                      <div class="btn btnHalfRoundBlack">
+                        <a href={HEADER_CTAS.support.href} class="medium">{HEADER_CTAS.support.label}</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="headerMobileMenu">
+                <button class="burger burgerOne" type="button" aria-label="Open mobile menu">
+                  <span class="burgerLines">
+                    <span class="burgerLine"></span>
+                    <span class="burgerLine"></span>
+                    <span class="burgerLine"></span>
+                    <span class="burgerLine"></span>
+                    <span class="burgerLine"></span>
+                    <span class="burgerLine"></span>
+                  </span>
+                  <span class="burgerSlashes">
+                    <span class="burgerSlash"></span>
+                    <span class="burgerSlash"></span>
+                    <span class="burgerSlash"></span>
+                    <span class="burgerSlash"></span>
+                  </span>
+                  <span class="burgerText">
+                    <span class="textOpen" aria-hidden="true">Menu</span>
+                    <span class="textClose" aria-hidden="true">Close</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <MobileMenu />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,185 @@
+---
+import { SITE_INFO, FOOTER_QUICK_LINKS, FOOTER_SOCIAL_LINKS } from '../data/navigation';
+---
+
+<footer id="footerArea">
+  <div class="mwPageBlock Include">
+    <div class="blockContents">
+      <div class="footer footerThree content-style _bg-footergrey">
+        <div class="footerWrap">
+          <div class="container">
+            <div class="footerMain">
+              <div class="row">
+                <!-- Col 1 -->
+                <div class="footerCol footerCol1">
+                  <div class="footerColInner">
+                    <div class="footerLogo">
+                      <a href="/">
+                        <img src={SITE_INFO.footerLogo} title={SITE_INFO.schoolName} alt={SITE_INFO.schoolName} />
+                      </a>
+                    </div>
+                    <div class="footerDescription">
+                      <div class="mwPageBlock Content">
+                        <div class="blockContents">
+                          <p>{SITE_INFO.missionShort}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="footerCol footerCol2">
+                  <div class="footerColInner">
+                    <div class="mwPageBlock Content">
+                      <div class="blockContents">
+                        <p>
+                          {SITE_INFO.addressLine1}
+                          <br />
+                          {SITE_INFO.addressLine2}
+                        </p>
+                        <p>
+                          Phone: {SITE_INFO.phone}
+                          <br />
+                          Fax: {SITE_INFO.fax}
+                        </p>
+                        <hr />
+                        <h6>An Accredited School</h6>
+                        <p>
+                          <a href="https://www.ncea.org/" target="_blank" rel="noopener noreferrer">
+                            <img src={SITE_INFO.nceaLogo} alt="National Catholic Educational Association" width="207" height="134" />
+                          </a>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="footerCol footerCol3">
+                  <div class="footerColInner">
+                    <div class="mwPageBlock Content">
+                      <div class="blockContents">
+                        <ul>
+                          {FOOTER_QUICK_LINKS.map((link) => (
+                            <li>
+                              <a href={link.href}>{link.label}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="footerCol footerCol4">
+                  <div class="footerColInner">
+                    <div class="footerNewsletter">
+                      <div class="mwPageBlock Contact">
+                        <div class="blockContents">
+                          <form id="footerNewsletterForm" data-bfc-form="newsletter" method="post">
+                            <div class="mwFormStatus" aria-live="polite"></div>
+                            <table class="Dialog Tall">
+                              <tbody>
+                                <tr>
+                                  <td class="formGroup">
+                                    <div class="Caption">
+                                      <h6>Newsletter Sign-up</h6>
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                              <tbody>
+                                <tr><th></th></tr>
+                                <tr>
+                                  <td>
+                                    <div class="mwInput text name-name">
+                                      <input
+                                        type="text"
+                                        name="name"
+                                        value=""
+                                        placeholder="First/Last Name"
+                                        aria-label="First and Last Name"
+                                        class="mw"
+                                        required
+                                      />
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                              <tbody>
+                                <tr><th></th></tr>
+                                <tr>
+                                  <td>
+                                    <div class="mwInput text name-email">
+                                      <input
+                                        type="email"
+                                        name="email"
+                                        value=""
+                                        placeholder="Email Address"
+                                        aria-label="Email Address"
+                                        class="mw"
+                                        required
+                                      />
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                              <tbody>
+                                <tr>
+                                  <td style="text-align: center;">
+                                    <div class="mwInput button mwFormSubmit" style="float: right;">
+                                      <input type="submit" value="Submit" class="mw" />
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <div class="Clear"></div>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="footerSns">
+                      <div class="mwPageBlock Gensoclinks">
+                        <div class="blockContents">
+                          <div class="snsLink snsLinkDefault left">
+                            {FOOTER_SOCIAL_LINKS.map((social) => (
+                              <a
+                                href={social.href}
+                                class="small"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={social.title}
+                                title={social.title}
+                              >
+                                <i class={social.icon} aria-hidden="true"></i>
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footerSecondary">
+          <div class="footerCopyright">
+            <div class="copyrightAutoYear">© Copyright 2026</div>
+            <div class="mwPageBlock Embed">
+              <div class="blockContents">
+                <div class="Container">Bishop Foley Catholic High School. All Rights Reserved.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

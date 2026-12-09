@@ -1,0 +1,156 @@
+
+@font-face {
+  font-family: "ITC Leawood W03 Bold Italic";
+  src: url("/fonts/5720412/b70cc73a-81f9-4004-8c9a-507cda479a55.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Leawood W03 Bold";
+  src: url("/fonts/5720418/899ea844-d2fe-40af-890e-71ab863c3b0c.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Leawood W03 Medium Italic";
+  src: url("/fonts/5720424/ae93ee49-4dd9-4036-b495-fd92f2ce72ea.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Leawood W03 Medium";
+  src: url("/fonts/5720430/a1f2678c-c8d7-46b8-b205-35936e6f49e3.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Leawood W03 Book Italic";
+  src: url("/fonts/5720436/2e87b22b-8aa5-4141-a59d-896c5a3c61e8.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Leawood W03 Book";
+  src: url("/fonts/5720442/9af094b0-563a-40f7-9801-bae1ab7bbe49.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+font-family:"museo-sans";
+src: url("/fonts/museo-sans/museo-sans-1.woff2") format("woff2");
+font-display:auto;font-style:normal;font-weight:100;font-stretch:normal;
+}
+
+@font-face {
+font-family:"museo-sans";
+src: url("/fonts/museo-sans/museo-sans-2.woff2") format("woff2");
+font-display:auto;font-style:italic;font-weight:100;font-stretch:normal;
+}
+
+@font-face {
+font-family:"museo-sans";
+src: url("/fonts/museo-sans/museo-sans-3.woff2") format("woff2");
+font-display:auto;font-style:normal;font-weight:300;font-stretch:normal;
+}
+
+@font-face {
+font-family:"museo-sans";
+src: url("/fonts/museo-sans/museo-sans-4.woff2") format("woff2");
+font-display:auto;font-style:italic;font-weight:300;font-stretch:normal;
+}
+
+@font-face {
+font-family:"museo-sans";
+src: url("/fonts/museo-sans/museo-sans-5.woff2") format("woff2");
+font-display:auto;font-style:normal;font-weight:500;font-stretch:normal;
+}
+
+@font-face {
+font-family:"museo-sans";
+src: url("/fonts/museo-sans/museo-sans-6.woff2") format("woff2");
+font-display:auto;font-style:italic;font-weight:500;font-stretch:normal;
+}
+
+@font-face {
+font-family:"museo-sans";
+src: url("/fonts/museo-sans/museo-sans-7.woff2") format("woff2");
+font-display:auto;font-style:normal;font-weight:700;font-stretch:normal;
+}
+
+@font-face {
+font-family:"museo-sans";
+src: url("/fonts/museo-sans/museo-sans-8.woff2") format("woff2");
+font-display:auto;font-style:italic;font-weight:700;font-stretch:normal;
+}
+
+@font-face {
+font-family:"museo-sans";
+src: url("/fonts/museo-sans/museo-sans-9.woff2") format("woff2");
+font-display:auto;font-style:normal;font-weight:900;font-stretch:normal;
+}
+
+@font-face {
+font-family:"museo-sans";
+src: url("/fonts/museo-sans/museo-sans-10.woff2") format("woff2");
+font-display:auto;font-style:italic;font-weight:900;font-stretch:normal;
+}
+
+@font-face {
+  font-family: "Vesper Libre";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/google/vesper-libre-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Vesper Libre";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/google/vesper-libre-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Vesper Libre";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/google/vesper-libre-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Vesper Libre";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/google/vesper-libre-900.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/google/roboto-400.woff2") format("woff2");
+}
+
+
+@font-face {
+  font-family: "Font Awesome 5 Brands";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/webfonts/fontawesome/5.15.4/fa-brands-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Font Awesome 5 Free";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/webfonts/fontawesome/5.15.4/fa-regular-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Font Awesome 5 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("/webfonts/fontawesome/5.15.4/fa-solid-900.woff2") format("woff2");
+}
+@font-face {
+  font-family: "slick";
+  font-style: normal;
+  font-weight: 400;
+  src: url("/webfonts/slick/1.8.1/slick.woff") format("woff");
+}

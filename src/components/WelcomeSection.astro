@@ -1,0 +1,76 @@
+---
+import { WELCOME_DATA } from '../data/home';
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div id="contentArea-TL3D8T" class="contentArea contentAreaSmall _bg-white content-style">
+      <div class="contentAreaWrap">
+        <div class="container">
+          <div class="mwPageArea">
+            <div class="mwPageBlock Include">
+              <div class="blockContents">
+                <div class="twoCol row _align-items-center">
+                  <div class="twoColLeft col-lg-4">
+                    <div class="mwPageArea">
+                      <div class="animate aos-init" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+                        <div class="hideonemobile">
+                          <img src={WELCOME_DATA.image} alt="Bishop Foley Catholic students" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="twoColRight col-lg-8">
+                    <div class="mwPageArea">
+                      <div class="animate aos-init" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+                        <div class="mwPageBlock Content">
+                          <div class="blockContents">
+                            <h6>{WELCOME_DATA.eyebrow}</h6>
+                            <h2>{WELCOME_DATA.title}</h2>
+                            <p>{WELCOME_DATA.body}</p>
+                          </div>
+                        </div>
+
+                        <div class="mwPageBlock Include">
+                          <div class="blockContents">
+                            <div class="twoCol row">
+                              <div class="twoColLeft col-md-4 col-xs-6">
+                                <div class="mwBtnLeft">
+                                  <div class="btn btnYellow btnRounded">
+                                    <a href={WELCOME_DATA.primaryCta.href} class="medium">
+                                      {WELCOME_DATA.primaryCta.label}
+                                    </a>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="twoColRight col-md-8 col-xs-6">
+                                <div class="mwBtnLeft">
+                                  <div class="btn btnYellow btnOutline btnRounded">
+                                    <a href={WELCOME_DATA.secondaryCta.href} class="medium">
+                                      {WELCOME_DATA.secondaryCta.label}
+                                    </a>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mwPageBlock Spacer">
+              <div class="blockContents">
+                <div class="mwSpacer medium hor"></div>
+              </div>
+            </div>
+            <div class="Clear"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

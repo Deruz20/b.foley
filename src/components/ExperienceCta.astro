@@ -1,0 +1,58 @@
+---
+import { EXPERIENCE_CTA } from '../data/home';
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div class="homeCTAWrap">
+      <div class="homeCTAInner">
+        <div class="homeCTAContent">
+          <div class="mwPageBlock Content">
+            <div class="blockContents">
+              <h2>
+                {EXPERIENCE_CTA.heading} <br /> {EXPERIENCE_CTA.subHeading}
+              </h2>
+            </div>
+          </div>
+
+          <div class="mwPageArea">
+            <div class="mwPageBlock Include">
+              <div class="blockContents">
+                <div class="twoCol row">
+                  <div class="twoColLeft col-md-6">
+                    <div class="mwBtnCenter">
+                      <div class="btn btnYellow btnRounded">
+                        <a href={EXPERIENCE_CTA.primaryCta.href} class="medium">
+                          {EXPERIENCE_CTA.primaryCta.label}
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="twoColRight col-md-6">
+                    <div class="mwBtnCenter">
+                      <div class="btn btnYellow btnOutline btnRounded">
+                        <a
+                          href={EXPERIENCE_CTA.secondaryCta.href}
+                          class="medium"
+                          target={EXPERIENCE_CTA.secondaryCta.target}
+                          rel="noopener noreferrer"
+                        >
+                          {EXPERIENCE_CTA.secondaryCta.label}
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="Clear"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="decoration">
+        <div class="decoLine _mx-auto _mb-30 _bg-secondary" style="width: 2px; height: 128.5px;"></div>
+      </div>
+    </div>
+  </div>
+</div>

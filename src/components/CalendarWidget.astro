@@ -1,0 +1,70 @@
+---
+import type { CalendarEventRow } from '../data/home';
+
+export interface Props {
+  title?: string;
+  rangeLabel?: string;
+  events: CalendarEventRow[];
+}
+
+const {
+  title = 'Calendar',
+  rangeLabel = 'Aug 30 – Sep 5, 2026',
+  events,
+} = Astro.props;
+---
+
+<div class="bfc-calendar-box">
+  <div class="bfc-cal-card" role="region" aria-label={title}>
+    <div class="bfc-cal-toolbar">
+      <div style="display: flex; gap: 6px; align-items: center;">
+        <div class="bfc-cal-btn-group">
+          <button type="button" class="bfc-cal-btn" aria-label="Previous week">‹</button>
+          <button type="button" class="bfc-cal-btn" aria-label="Next week">›</button>
+        </div>
+        <button type="button" class="bfc-cal-btn">Today</button>
+      </div>
+
+      <h4 class="bfc-cal-title">{rangeLabel}</h4>
+
+      <div class="bfc-cal-btn-group">
+        <button type="button" class="bfc-cal-btn active">List</button>
+        <button type="button" class="bfc-cal-btn">Month</button>
+        <button type="button" class="bfc-cal-btn">Week</button>
+        <button type="button" class="bfc-cal-btn">Day</button>
+      </div>
+    </div>
+
+    <table class="bfc-cal-table">
+      <caption class="_sr-only">{title} upcoming events</caption>
+      <tbody>
+        {events.map((day) => (
+          <>
+            <tr class="bfc-cal-day-hdr">
+              <th scope="colgroup" colspan="3">
+                <div class="bfc-cal-day-row">
+                  <span>{day.dayHeading}</span>
+                  <span>{day.dateLabel}</span>
+                </div>
+              </th>
+            </tr>
+            {day.items.map((ev) => (
+              <tr class="bfc-cal-event">
+                <td class="bfc-cal-time">{ev.time}</td>
+                <td class="bfc-cal-dot-cell" aria-hidden="true">
+                  <span class="bfc-cal-dot"></span>
+                </td>
+                <td>{ev.title}</td>
+              </tr>
+            ))}
+          </>
+        ))}
+      </tbody>
+    </table>
+
+    <div class="bfc-cal-footer">
+      <button type="button" class="bfc-cal-btn" onclick="window.print()">Print</button>
+      <a href="/calendar" class="bfc-cal-btn" style="text-decoration: none;">Subscribe</a>
+    </div>
+  </div>
+</div>

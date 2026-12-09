@@ -1,0 +1,301 @@
+/* Support Launchpad (give.bishopfoley.org baseline) */
+.support-body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'museo-sans', Verdana, Arial, sans-serif;
+  background: var(--color-blue, #034C8C);
+  color: var(--color-white, #FFFFFF);
+  overflow-x: hidden;
+}
+
+.support-body *,
+.support-body *::before,
+.support-body *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.support-header {
+  position: fixed;
+  top: 26px;
+  left: 32px;
+  right: 32px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.support-tooltip-link {
+  position: absolute;
+  top: 26px;
+  right: 32px;
+  z-index: 25;
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+.support-tooltip-box {
+  background: rgba(77, 77, 77, 0.9);
+  color: #FFFFFF;
+  padding: 10px 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid #D59F0F;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.support-tooltip-link:hover .support-tooltip-box {
+  background: #D59F0F;
+  color: #111;
+  border-color: #D59F0F;
+}
+
+.support-title {
+  font-family: 'ITC Leawood W03 Bold', Arial, Helvetica, sans-serif;
+  font-size: clamp(17px, 1.55vw, 28px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  color: #FFFFFF;
+}
+
+.support-mark {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #E3BA12;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.support-launchpad {
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  width: 100%;
+  background: #034C8C;
+}
+
+.support-panel {
+  position: relative;
+  flex: 1 1 33.333%;
+  height: 100vh;
+  overflow: hidden;
+  text-decoration: none;
+  color: #FFFFFF;
+  border-right: 1px solid rgba(213, 159, 15, 0.4);
+  transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  isolation: isolate;
+}
+
+.support-panel:last-child {
+  border-right: none;
+}
+
+.support-launchpad.is-hovering .support-panel {
+  flex: 0.78 1 0;
+  filter: saturate(0.82) brightness(0.88);
+}
+
+.support-launchpad.is-hovering .support-panel.is-active {
+  flex: 1.55 1 0;
+  filter: saturate(1.08) brightness(1.02);
+}
+
+.support-panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: opacity 0.55s ease, transform 0.75s ease;
+  transform: scale(1.01);
+  opacity: 1;
+}
+
+.support-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.22) 48%, rgba(0, 0, 0, 0.08)),
+    linear-gradient(120deg, rgba(213, 159, 15, 0.18), rgba(227, 186, 18, 0.10));
+  transition: background 0.45s ease, opacity 0.45s ease;
+}
+
+.support-panel::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: 3;
+  pointer-events: none;
+  border: 2px solid transparent;
+  box-shadow: none;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, inset 0.35s ease;
+}
+
+.support-panel-content {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(34px, 4vw, 64px);
+  gap: 16px;
+}
+
+.support-panel-kicker {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #E3BA12;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+.support-panel-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  height: 2px;
+  background: #E3BA12;
+}
+
+.support-panel-title {
+  font-family: 'ITC Leawood W03 Bold', Arial, Helvetica, sans-serif;
+  font-size: clamp(42px, 5.4vw, 92px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  transform: translateY(16px);
+  transition: transform 0.45s ease;
+  color: #FFFFFF;
+}
+
+.support-panel-description {
+  max-width: 540px;
+  color: #F2F2F2;
+  font-size: clamp(15px, 1.05vw, 18px);
+  line-height: 1.55;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, max-height 0.45s ease, transform 0.45s ease;
+}
+
+.support-button {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.support-panel:hover img,
+.support-panel.is-active img {
+  opacity: 0.52;
+  transform: scale(1.08);
+}
+
+.support-panel:hover::before,
+.support-panel.is-active::before {
+  background: rgba(77, 77, 77, 0.68);
+}
+
+.support-panel:hover::after,
+.support-panel.is-active::after {
+  inset: 18px;
+  border-color: #D59F0F;
+  box-shadow: 0 0 28px rgba(213, 159, 15, 0.58);
+}
+
+.support-panel:hover .support-panel-title,
+.support-panel.is-active .support-panel-title {
+  transform: translateY(0);
+}
+
+.support-panel:hover .support-panel-description,
+.support-panel.is-active .support-panel-description {
+  opacity: 1;
+  max-height: 220px;
+  transform: translateY(0);
+}
+
+.support-panel:hover .support-button,
+.support-panel.is-active .support-button {
+  opacity: 1;
+  transform: translateY(0);
+  background: #D59F0F;
+  color: #111;
+  border-color: #D59F0F;
+}
+
+@media (max-width: 900px) {
+  .support-header {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    right: 24px;
+  }
+
+  .support-mark {
+    display: none;
+  }
+
+  .support-launchpad {
+    height: auto;
+    min-height: 100vh;
+    display: block;
+  }
+
+  .support-panel,
+  .support-launchpad.is-hovering .support-panel,
+  .support-launchpad.is-hovering .support-panel.is-active {
+    display: block;
+    height: 100svh;
+    min-height: 680px;
+    border-right: none;
+    border-bottom: 1px solid rgba(213, 159, 15, 0.4);
+    filter: none;
+  }
+
+  .support-panel-description,
+  .support-button {
+    opacity: 1;
+    max-height: none;
+    transform: none;
+  }
+
+  .support-panel-title {
+    transform: none;
+  }
+}

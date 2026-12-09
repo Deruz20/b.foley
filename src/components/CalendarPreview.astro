@@ -1,0 +1,76 @@
+---
+import CalendarWidget from './CalendarWidget.astro';
+import { SCHOOL_CALENDAR_EVENTS, ATHLETICS_CALENDAR_EVENTS } from '../data/home';
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div id="contentArea-K4MB9L" class="contentArea contentAreaLarge _bg-white content-style">
+      <div class="contentAreaWrap">
+        <div class="container">
+          <div class="mwPageArea">
+            <div class="mwPageBlock Content Float rowHost" style="width: 82.25%; clear: both;">
+              <div class="blockContents rowStart">
+                <h2>Calendar</h2>
+              </div>
+            </div>
+
+            <div class="mwPageBlock Button Float" style="width: 17.75%;">
+              <div class="blockContents rowEnd">
+                <div class="mwBtnLeft">
+                  <div class="btn btnYellow btnRounded">
+                    <a href="/calendar" class="medium">View Full Calendar</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mwPageBlock Include">
+              <div class="blockContents">
+                <div class="twoCol row">
+                  <div class="twoColLeft col-md-6">
+                    <div class="mwPageArea">
+                      <div class="titleButtonWrap">
+                        <div class="titleButtonLeft">
+                          <h3>School</h3>
+                        </div>
+                        <div class="titleButtonRight"></div>
+                      </div>
+                      <CalendarWidget title="School Calendar" events={SCHOOL_CALENDAR_EVENTS} />
+                      <div class="Clear"></div>
+                    </div>
+                  </div>
+
+                  <div class="twoColRight col-md-6">
+                    <div class="mwPageArea">
+                      <div class="titleButtonWrap">
+                        <div class="titleButtonLeft">
+                          <h3>Athletics</h3>
+                        </div>
+                        <div class="titleButtonRight"></div>
+                      </div>
+                      <CalendarWidget title="Athletics Calendar" events={ATHLETICS_CALENDAR_EVENTS} />
+                      <div class="Clear"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mwPageBlock Spacer">
+              <div class="blockContents">
+                <div class="mwSpacer medium hor"></div>
+              </div>
+            </div>
+            <div class="mwPageBlock Spacer">
+              <div class="blockContents">
+                <div class="mwSpacer small hor"></div>
+              </div>
+            </div>
+            <div class="Clear"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

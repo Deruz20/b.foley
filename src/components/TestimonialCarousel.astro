@@ -1,0 +1,94 @@
+---
+import { STUDENT_TESTIMONIALS } from '../data/home';
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div id="contentArea-TE6G72" class="contentArea contentAreaLarge _bg-gray-darkest content-style">
+      <div class="contentAreaWrap">
+        <div class="container">
+          <div class="mwPageArea">
+            <div class="mwPageBlock Carousel">
+              <div class="blockContents">
+                <div id="carousel-CPSL2G" class="carousel carouselOne content-style studentCarousel" data-carousel>
+                  <div class="carouselWrap slick-initialized slick-slider slick-dotted">
+                    <button class="slick-prev slick-arrow" aria-label="Previous testimonial" type="button" data-carousel-prev>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                        <path d="M24 31L9 16 24 1" fill="none" stroke="#666"></path>
+                      </svg>
+                    </button>
+
+                    <div class="slick-list">
+                      <div class="slick-track bfc-student-track">
+                        {STUDENT_TESTIMONIALS.map((item, idx) => (
+                          <div
+                            class:list={['carouselItem slick-slide', { 'is-active': idx === 0 }]}
+                            data-carousel-slide
+                            style={idx === 0 ? 'display: block;' : 'display: none;'}
+                          >
+                            <div
+                              class="twoColLeft"
+                              style={`background: url('${item.image}') center center no-repeat; background-size: cover;`}
+                            >
+                              <div class="studentOverlay"></div>
+                            </div>
+                            <div class="twoColRight">
+                              <div class="studentInfo">
+                                <p>{item.quote}</p>
+                                <p class="studentTitle">{item.author}</p>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <button class="slick-next slick-arrow" aria-label="Next testimonial" type="button" data-carousel-next>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                        <path d="M8 31l15-15L8 1" fill="none" stroke="#666"></path>
+                      </svg>
+                    </button>
+
+                    <ul class="slick-dots" role="tablist">
+                      {STUDENT_TESTIMONIALS.map((_, idx) => (
+                        <li class:list={[{ 'slick-active': idx === 0 }]} data-carousel-dot>
+                          <button type="button" aria-label={`Go to testimonial ${idx + 1}`}>
+                            {idx + 1}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="Clear"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .bfc-student-track {
+    width: 100% !important;
+    transform: none !important;
+    display: block !important;
+  }
+  .bfc-student-track .carouselItem.slick-slide {
+    width: 100% !important;
+    float: none !important;
+    min-height: 460px;
+  }
+  @media (max-width: 1200px) {
+    .bfc-student-track .carouselItem.slick-slide {
+      min-height: 780px;
+    }
+  }
+  @media (max-width: 991px) {
+    .bfc-student-track .carouselItem.slick-slide {
+      min-height: auto;
+    }
+  }
+</style>

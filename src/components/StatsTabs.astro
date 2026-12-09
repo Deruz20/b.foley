@@ -1,0 +1,81 @@
+---
+import { STATS_DATA } from '../data/home';
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div class="homeTabsWrap">
+      <div class="tabsLeft Academics">
+        <div class="tabsLeftTop">
+          {STATS_DATA.prompt} <span class="fa fa-arrow-right" aria-hidden="true"></span>
+        </div>
+        <div class="tabsLeftBottom">
+          <h4>{STATS_DATA.heading}</h4>
+        </div>
+      </div>
+
+      <div class="tabsRight">
+        <div class="tabsRightMenu" role="tablist" aria-label="Statistics categories">
+          {STATS_DATA.tabs.map((tab, idx) => (
+            <div
+              class:list={[tab.btnClass, { active: idx === 0 }]}
+              data-tab={tab.key}
+              role="tab"
+              tabindex="0"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {tab.label}
+            </div>
+          ))}
+        </div>
+
+        <div class="tabcontentWrap">
+          {STATS_DATA.tabs.map((tab, idx) => (
+            <div
+              class={tab.tabClass}
+              data-tab={tab.key}
+              role="tabpanel"
+              style={idx === 0 ? undefined : 'display: none;'}
+            >
+              <div class="mwPageArea">
+                <div class="mwPageBlock Include">
+                  <div class="blockContents">
+                    <div class="threeCol row">
+                      {tab.stats.map((stat) => (
+                        <div class="threeColItem col-lg-4 col-md-6">
+                          <div class="mwPageArea">
+                            <div class="mwPageBlock Include">
+                              <div class="blockContents">
+                                <div class="countUp countUpOne">
+                                  <div class="countUpWrap">
+                                    <p>
+                                      <span class="countUpTop">
+                                        <span class="countUpNum" data-target={String(stat.value)}>
+                                          {stat.value}
+                                        </span>
+                                        {stat.symbol && <span class="countUpSymbol">{stat.symbol}</span>}
+                                      </span>
+                                      <span class="countUpBottom">
+                                        <span class="countUpText">{stat.text}</span>
+                                      </span>
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="Clear"></div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div class="Clear"></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

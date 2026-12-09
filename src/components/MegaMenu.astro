@@ -1,0 +1,58 @@
+---
+import { MEGA_MENUS } from '../data/navigation';
+---
+
+<div class="megaMenu content-style" role="region" aria-label="Section submenu">
+  {MEGA_MENUS.map((panel) => (
+    <div class={panel.id}>
+      <div class="mmInner">
+        <div class="mmMenuWrap">
+          <div class="mwPageBlock Menu">
+            <div class="blockContents">
+              <ul>
+                {panel.links.map((item) => (
+                  <li class="no-children">
+                    <a
+                      href={item.href}
+                      target={item.target || '_self'}
+                      rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
+                    >
+                      <span class="Title">{item.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="mmContentWrap">
+          <div class="mwPageBlock Content">
+            <div class="blockContents">
+              <h3>{panel.title}</h3>
+              <p>{panel.description}</p>
+              <p>
+                <a href={panel.learnMoreHref}>Learn More</a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="mmContentImage">
+          <div class="mwPageBlock Content">
+            <div class="blockContents">
+              <p>
+                <a href={panel.learnMoreHref}>
+                  <img
+                    src={panel.image}
+                    alt={panel.imageAlt}
+                    width="247"
+                    height="247"
+                  />
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>

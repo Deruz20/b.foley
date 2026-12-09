@@ -1,0 +1,48 @@
+---
+import { HERO_DATA } from '../data/home';
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div class="videoBanner videoBannerOne videoBannerLarge content-style">
+      <div class="videoBannerWrap" style={`background-image: url('${HERO_DATA.poster}')`} data-fit-img="">
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          poster={HERO_DATA.poster}
+          style="width: 100%; height: auto; min-width: 100%; min-height: 100%; object-fit: cover; object-position: center center;"
+        >
+          <source src={HERO_DATA.videoSrc} type="video/webm" />
+          <img class="_img-fluid" alt="Bishop Foley Catholic campus video preview" src={HERO_DATA.poster} />
+        </video>
+
+        <div class="videoBannerInner">
+          <div class="container">
+            <h1 class="videoBannerTitle">{HERO_DATA.eyebrow}</h1>
+            <p class="videoBannerParagraph">{HERO_DATA.highlight}</p>
+
+            <div class="decoration">
+              <div class="decoLine _mx-auto _mb-30 _bg-secondary" style="width: 2px; height: 128.5px;"></div>
+            </div>
+
+            <div class="videoBannerBtns"></div>
+          </div>
+        </div>
+
+        <div class="playbutton">
+          <a
+            href={HERO_DATA.fullVideoFallback}
+            class="video-popup"
+            data-video-src={HERO_DATA.fullVideoFallback}
+            data-video-title="Bishop Foley Catholic High School — Venture Forward"
+            data-video-summary="Explore campus life, academics, faith, athletics, and student stories at Bishop Foley Catholic High School."
+          >
+            <img src="/images/play-button.png" alt="" aria-hidden="true" /> {HERO_DATA.fullVideoLabel}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

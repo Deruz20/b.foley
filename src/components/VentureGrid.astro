@@ -1,0 +1,22 @@
+---
+import { VENTURE_DATA } from '../data/home';
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div class="homeFourColumnWrap">
+      <div class="homeFourColumn">
+        <div class="homeFourCol">{VENTURE_DATA.heading}</div>
+        {VENTURE_DATA.cards.map((card) => (
+          <div class="homeFourCol trans">
+            <a href={card.href}>
+              <img src={card.image} alt={card.title} />
+              <h4>{card.title}</h4>
+              <div class="plus trans">+</div>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>

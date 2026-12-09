@@ -1,0 +1,100 @@
+---
+---
+
+<!-- Video / Student Perspective Modal -->
+<div
+  id="bfcVideoModal"
+  class="mdPopupWrapB bfc-video-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="bfcModalTitle"
+  style="display: none;"
+>
+  <div class="mdPopup bfc-video-dialog">
+    <div class="memWrap">
+      <button type="button" class="mdCloseB bfc-modal-close" aria-label="Close video modal">
+        <span class="fa fa-times" aria-hidden="true"></span>
+      </button>
+      <div class="bfc-modal-header">
+        <h3 id="bfcModalTitle">Bishop Foley Catholic Video</h3>
+        <p id="bfcModalDesc"></p>
+      </div>
+      <div class="bfc-video-frame">
+        <video id="bfcModalVideo" controls playsinline style="width: 100%; max-height: 70vh; background: #000;"></video>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Form / Newsletter Thank You Modal -->
+<div class="mdPopupWrapB" id="request_thankyou" role="dialog" aria-modal="true" aria-label="Confirmation" style="display: none;">
+  <div class="mdPopup">
+    <div class="memWrap">
+      <div class="mdCloseB" role="button" tabindex="0" aria-label="Close confirmation modal">
+        <span class="fa fa-times" aria-hidden="true"></span>
+      </div>
+      <div class="thank-you">
+        <h3>Message Successfully Sent!</h3>
+        <br /><br />
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .mdPopupWrapB {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .mdPopup {
+    position: relative;
+    background: #ffffff;
+    max-width: 560px;
+    width: 100%;
+    padding: 36px 28px;
+    border-top: 5px solid var(--color-yellow, #D59F0F);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    text-align: center;
+  }
+  .bfc-video-dialog {
+    max-width: 900px;
+    text-align: left;
+    padding: 24px;
+    background: #111;
+    color: #fff;
+  }
+  .bfc-video-dialog h3 {
+    color: var(--color-yellow, #D59F0F);
+    margin-bottom: 6px;
+    font-size: 24px;
+  }
+  .bfc-video-dialog p {
+    color: #e5e5e5;
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+  .mdCloseB {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: #333;
+    font-size: 20px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bfc-video-dialog .mdCloseB {
+    color: #fff;
+  }
+</style>
