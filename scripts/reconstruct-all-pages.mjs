@@ -430,7 +430,7 @@ async function main() {
       title: cleanTitle || cleanSlug,
       banner: null,
       sections: [sanitizedHtml],
-      hasSubfooter: true,
+      hasSubfooter: false,
     };
   }
 

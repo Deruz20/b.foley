@@ -7835,3 +7835,61 @@ html, body, .defaultPage, #mainArea {
 .mobileMenuOne:not(.active) .mobileMenuWrap {
   visibility: hidden;
 }
+
+/* Ensure footer social icons match white live reference styling over _bg-footergrey */
+.footerThree .footerSns .snsLink a,
+.footerThree .footerSns .snsLink a:visited {
+  color: var(--color-white);
+}
+.footerThree .footerSns .snsLink a:hover {
+  color: var(--color-yellow);
+}
+.footerThree .copyrightAutoYear {
+  margin-right: 5px;
+}
+
+/* Morweb styleDialog form enhancements matching live /donate & /update-information-form */
+.content-style .Dialog .mwInput.text,
+.content-style .Dialog .mwInput.textarea,
+.content-style .Dialog .mwInput.select {
+  position: relative;
+  width: 100%;
+}
+.content-style .Dialog .mwInput.textarea textarea {
+  width: 100%;
+}
+.content-style .mwInput.checkbox {
+  position: relative;
+  cursor: pointer;
+}
+.content-style .mwInput.checkbox input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+.content-style .mwInput.checkbox .icon {
+  align-items: center;
+  font-size: 15px;
+  color: var(--color-gray-8);
+  padding: 4px 0;
+}
+.content-style .Dialog th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-gray-8);
+}
+.content-style .donationFormOne .mwPayment-input.amount .mwInput {
+  padding-left: 34px;
+}
+.content-style .donationFormOne .mwPayment-input.amount .mwInput:before {
+  left: 16px;
+}
+.content-style .donationFormOne .mwFormSubmitRow .mwPayment-button.submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  padding: 10px 35px;
+}

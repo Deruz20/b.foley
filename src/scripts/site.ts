@@ -172,6 +172,11 @@ export function initSiteInteractions(): void {
         accordionEl?.classList.add('active');
         content.style.display = 'block';
       }
+      const jq = (window as unknown as { jQuery?: (s: string) => { slick?: (cmd: string) => void } }).jQuery;
+      if (jq) {
+        const sl = jq('.slick-initialized');
+        if (sl && typeof sl.slick === 'function') sl.slick('setPosition');
+      }
     });
   });
 
@@ -297,25 +302,247 @@ export function initSiteInteractions(): void {
     }
   }
 
-  // 8. Generic .tabsTwo / Page Tabs (e.g. Calendar page)
-  document.querySelectorAll('.tabsTwo, .bfc-tabs-root').forEach((tabsRoot) => {
+  // 8. Generic Morweb .tabs (both [data-tab-target] and standard index-based .tabsNav / .tabsContent)
+  document.querySelectorAll('.tabs, .bfc-tabs-root').forEach((tabsRoot) => {
     const triggers = tabsRoot.querySelectorAll('[data-tab-target]');
     const panels = tabsRoot.querySelectorAll('[data-tab-panel]');
-    triggers.forEach((t) => {
-      t.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = t.getAttribute('data-tab-target');
-        triggers.forEach((x) => x.classList.remove('active'));
-        t.classList.add('active');
-        panels.forEach((p) => {
-          const el = p as HTMLElement;
-          el.style.display = el.getAttribute('data-tab-panel') === target ? 'block' : 'none';
+    if (triggers.length > 0 && panels.length > 0) {
+      triggers.forEach((t) => {
+        t.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = t.getAttribute('data-tab-target');
+          triggers.forEach((x) => x.classList.remove('active'));
+          t.classList.add('active');
+          panels.forEach((p) => {
+            const el = p as HTMLElement;
+            el.style.display = el.getAttribute('data-tab-panel') === target ? 'block' : 'none';
+          });
         });
+      });
+      return;
+    }
+
+    const navs = Array.from(tabsRoot.querySelectorAll('.tabsNavs > .tabsNav'));
+    const contents = Array.from(tabsRoot.querySelectorAll('.tabsContents > .tabsContent')) as HTMLElement[];
+    if (!navs.length || !contents.length) return;
+    const activateTab = (idx: number) => {
+      navs.forEach((n, i) => n.classList.toggle('active', i === idx));
+      contents.forEach((c, i) => {
+        c.style.display = i === idx ? 'block' : 'none';
+      });
+      const jq = (window as unknown as { jQuery?: (el: unknown) => { find: (s: string) => { slick?: (cmd: string) => void } } }).jQuery;
+      if (jq) {
+        const sl = jq(tabsRoot).find('.slick-initialized');
+        if (sl && typeof sl.slick === 'function') sl.slick('setPosition');
+      }
+    };
+    activateTab(0);
+    navs.forEach((nav, idx) => {
+      nav.addEventListener('click', (e) => {
+        e.preventDefault();
+        activateTab(idx);
       });
     });
   });
 
+  // 8b. Donation Amount Presets & Morweb styleDialog Form Enhancer (/donate, /update-information-form, /staff-directory)
+  document.querySelectorAll('.Dialog').forEach((dialogRoot) => {
+    dialogRoot
+      .querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea, select')
+      .forEach((field) => {
+        if (field.closest('.mwInput')) return;
+        const wrap = document.createElement('div');
+        if (field.tagName === 'TEXTAREA') {
+          wrap.className = 'mwInput textarea';
+        } else if (field.tagName === 'SELECT') {
+          wrap.className = 'mwInput select';
+        } else {
+          wrap.className = 'mwInput text';
+        }
+        field.parentNode?.insertBefore(wrap, field);
+        wrap.appendChild(field);
+      });
+
+    dialogRoot.querySelectorAll('input[type="checkbox"]').forEach((chk) => {
+      const box = chk as HTMLInputElement;
+      if (box.closest('.mwInput')) return;
+      const cap = box.getAttribute('cap') || box.getAttribute('title') || '';
+      const label = document.createElement('label');
+      label.className = `mwInput checkbox${box.checked ? ' checked' : ''}`;
+      label.style.cursor = 'pointer';
+      box.style.position = 'absolute';
+      box.style.opacity = '0';
+      box.style.pointerEvents = 'none';
+      const icon = document.createElement('span');
+      icon.className = 'icon';
+      const txt = document.createElement('span');
+      txt.textContent = cap;
+      icon.appendChild(txt);
+      box.parentNode?.insertBefore(label, box);
+      label.appendChild(box);
+      label.appendChild(icon);
+      box.addEventListener('change', () => {
+        label.classList.toggle('checked', box.checked);
+      });
+    });
+  });
+
+  document.querySelectorAll('.donationForm').forEach((formRoot) => {
+    const amountBtns = Array.from(formRoot.querySelectorAll('.mwPayment-button[data-value]'));
+    const customInput = formRoot.querySelector('#customAmount, input[name="amount"]') as HTMLInputElement | null;
+    const recurringChk = formRoot.querySelector('#recurring, input[name="rr_recurring"]') as HTMLInputElement | null;
+    const coverChk = formRoot.querySelector('#coverprocessing, input[name="coverprocessing"]') as HTMLInputElement | null;
+    const updateDonationSummary = () => {
+      const base = parseFloat(customInput?.value || '0') || 0;
+      const feeFactor = coverChk?.checked ? 1.03 : 1;
+      const total = (base * feeFactor).toFixed(2);
+      const hintOff = formRoot.querySelector('.mwPayment-hint.recurring.off') as HTMLElement | null;
+      const hintOn = formRoot.querySelector('.mwPayment-hint.recurring.on') as HTMLElement | null;
+      formRoot.querySelectorAll('.mwPayment-value.total, .mwPayment-value.amount').forEach((el) => {
+        el.textContent = total;
+      });
+      if (base > 0) {
+        if (recurringChk?.checked) {
+          if (hintOff) hintOff.style.display = 'none';
+          if (hintOn) hintOn.style.display = 'block';
+        } else {
+          if (hintOff) hintOff.style.display = 'block';
+          if (hintOn) hintOn.style.display = 'none';
+        }
+      }
+    };
+    amountBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        amountBtns.forEach((b) => b.classList.remove('active', 'selected'));
+        btn.classList.add('active', 'selected');
+        const val = btn.getAttribute('data-value') || '';
+        if (customInput) {
+          if (val === 'other') {
+            customInput.value = '';
+            customInput.focus();
+          } else {
+            customInput.value = val;
+          }
+        }
+        updateDonationSummary();
+      });
+    });
+    customInput?.addEventListener('input', updateDonationSummary);
+    recurringChk?.addEventListener('change', updateDonationSummary);
+    coverChk?.addEventListener('change', updateDonationSummary);
+  });
+
   // 9. Testimonial & Photo Carousels
+  // 9. Native Slick Carousels (.carouselFour, .carouselTwo, .carouselOne, .logoCarouselOne)
+  const w = window as unknown as {
+    jQuery?: ((sel: unknown) => { slick: (opts: unknown) => void; length: number });
+  };
+  const $ = w.jQuery;
+  if ($ && typeof ($ as unknown as { fn?: { slick?: unknown } }).fn?.slick === 'function') {
+    const SVG_ARROWS: Record<string, string> = {
+      'arrow-left-1':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M24 31L9 16 24 1" fill="none" stroke="#666"/></svg>',
+      'arrow-right-1':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M8 31l15-15L8 1" fill="none" stroke="#666"/></svg>',
+      'arrow-left-6':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14.5" fill="none" stroke="#000"/><path d="M16.854 10.56l-4.51 4.509 4.51 4.509" fill="none" stroke="#000"/></svg>',
+      'arrow-right-6':
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14.5" fill="none" stroke="#000"/><path d="M13.146 19.44l4.51-4.509-4.51-4.509" fill="none" stroke="#000"/></svg>',
+    };
+    const mkBtn = (cls: string, label: string, key: string) =>
+      `<button class="${cls}" aria-label="${label}" type="button">${SVG_ARROWS[key]}</button>`;
+
+    document.querySelectorAll('.carouselFour .carouselWrap:not(.slick-initialized)').forEach((el) => {
+      $(el).slick({
+        prevArrow: mkBtn('slick-prev', 'Previous', 'arrow-left-1'),
+        nextArrow: mkBtn('slick-next', 'Next', 'arrow-right-1'),
+        dots: true,
+        arrows: true,
+        autoplay: true,
+        infinite: true,
+        accessibility: false,
+        speed: 360,
+        autoplaySpeed: 6000,
+        centerMode: true,
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        centerPadding: '0',
+        responsive: [
+          { breakpoint: 991, settings: { slidesToShow: 1, centerPadding: '25%' } },
+          { breakpoint: 575, settings: { centerMode: false, slidesToShow: 1 } },
+        ],
+      });
+    });
+
+    document.querySelectorAll('.carouselTwo .carouselWrap:not(.slick-initialized)').forEach((el) => {
+      $(el).slick({
+        prevArrow: mkBtn('slick-prev', 'Previous', 'arrow-left-1'),
+        nextArrow: mkBtn('slick-next', 'Next', 'arrow-right-1'),
+        dots: true,
+        arrows: true,
+        autoplay: true,
+        infinite: true,
+        accessibility: false,
+        speed: 1000,
+        autoplaySpeed: 6000,
+        centerMode: true,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        centerPadding: '25.6%',
+        responsive: [
+          { breakpoint: 991, settings: { centerPadding: '100px' } },
+          { breakpoint: 575, settings: { centerPadding: '46px' } },
+        ],
+      });
+    });
+
+    document
+      .querySelectorAll(
+        '.carouselOne:not(.studentCarousel) .carouselWrap:not(.slick-initialized), .carouselThree .carouselWrap:not(.slick-initialized), .carouselFive .carouselWrap:not(.slick-initialized)'
+      )
+      .forEach((el) => {
+        $(el).slick({
+          prevArrow: mkBtn('slick-prev', 'Previous', 'arrow-left-1'),
+          nextArrow: mkBtn('slick-next', 'Next', 'arrow-right-1'),
+          dots: true,
+          arrows: true,
+          autoplay: true,
+          infinite: true,
+          accessibility: false,
+          speed: 1000,
+          autoplaySpeed: 6000,
+          slidesToShow: 3,
+          slidesToScroll: 3,
+          responsive: [
+            { breakpoint: 991, settings: { slidesToShow: 2, slidesToScroll: 2 } },
+            { breakpoint: 575, settings: { slidesToShow: 1, slidesToScroll: 1 } },
+          ],
+        });
+      });
+
+    document.querySelectorAll('.logoCarousel .logoCarouselWrap:not(.slick-initialized)').forEach((el) => {
+      $(el).slick({
+        prevArrow: mkBtn('slick-prev', 'Previous', 'arrow-left-6'),
+        nextArrow: mkBtn('slick-next', 'Next', 'arrow-right-6'),
+        dots: false,
+        arrows: true,
+        autoplay: true,
+        infinite: true,
+        accessibility: false,
+        speed: 1000,
+        autoplaySpeed: 6000,
+        slidesToShow: 6,
+        slidesToScroll: 1,
+        responsive: [
+          { breakpoint: 991, settings: { slidesToShow: 4, slidesToScroll: 1 } },
+          { breakpoint: 767, settings: { slidesToShow: 3, slidesToScroll: 1 } },
+          { breakpoint: 575, settings: { slidesToShow: 1, slidesToScroll: 1 } },
+        ],
+      });
+    });
+  }
+
+  // Homepage Testimonial Carousel ([data-carousel])
   document.querySelectorAll('[data-carousel]').forEach((root) => {
     const slides = Array.from(root.querySelectorAll('[data-carousel-slide]')) as HTMLElement[];
     const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));

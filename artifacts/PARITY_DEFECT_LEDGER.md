@@ -1,6 +1,6 @@
 # Parity Defect Ledger (Phase 1.5 Audit)
 
-- **Generated:** 2026-12-09T13:30:16.644Z
+- **Generated:** 2026-12-09T18:09:04.254Z
 - **Total Audited Routes:** 207
 - **Full Parity (OK / Covered):** 207
 - **Missing Routes:** 0

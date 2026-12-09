@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageBanner from '../components/PageBanner.astro';
-import Subfooter from '../components/Subfooter.astro';
 import { MEGA_MENUS, CURRENT_FAMILIES_LINKS, UTILITY_LEFT_LINKS, UTILITY_RIGHT_LINKS } from '../data/navigation';
 import subpagesRaw from '../data/subpages.json';
 
@@ -94,8 +93,6 @@ const allSearchItems = [...navItems, ...extraSubpageItems];
       </div>
     </div>
   </div>
-
-  <Subfooter variant="general" />
 
   <script>
     function runSearchFilter() {
