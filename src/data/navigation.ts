@@ -42,7 +42,7 @@ export const CURRENT_FAMILIES_LINKS: NavLink[] = [
   { label: 'Attendance', href: '/attendance' },
   { label: 'Student & Parent Handbook', href: '/student-parent-handbook' },
   { label: 'School Year Calendar', href: '/school-year-calendar' },
-  { label: 'Emergency Preparedness', href: '/emergency-preparedness' },
+  { label: 'Safety & Preparedness', href: '/safety-and-preparedness' },
   { label: 'Counseling', href: '/counseling' },
   { label: 'Media Center', href: '/media-center' },
   { label: 'Parents Club', href: '/parentsclub' },
@@ -109,7 +109,7 @@ export const MEGA_MENUS: MegaMenuPanel[] = [
     title: 'Admissions',
     description:
       'Join the Foley Family! When you take part in on-campus tours, Venture for a Day experiences, and open houses, you will be able to discover what it means to be part of our extraordinary community and how we can assist you as you venture to become the very best version of yourself.',
-    learnMoreHref: '/Why-BFC',
+    learnMoreHref: '/why-bfc',
     image: '/images/megamenu/Admissions_MenuDisp247x247_v2.jpg',
     imageAlt: 'Admissions',
     links: [
@@ -131,7 +131,7 @@ export const MEGA_MENUS: MegaMenuPanel[] = [
     title: 'Academics',
     description:
       'Bishop Foley Catholic offers a college preparatory academic program with more than 100 courses and 20 AP and honors classes. In addition to the traditional required high school classes, Foley includes additional course offerings in STEM, performing/visual arts, foreign language, theology, and more.',
-    learnMoreHref: '/Academics-departments',
+    learnMoreHref: '/academics-departments',
     image: '/images/megamenu/Academics_SocialStudies_crop247x247.jpg',
     imageAlt: 'Academics',
     links: [
@@ -153,7 +153,7 @@ export const MEGA_MENUS: MegaMenuPanel[] = [
     title: 'Student Life',
     description:
       'Ventures at Bishop Foley Catholic can explore a diverse mix of clubs and extracurricular activities that appeal to a variety of interests. Students can participate in clubs that explore music, performing arts, visual arts, community service, faith, science, technology, and much more.',
-    learnMoreHref: '/Extracurricular-Activities',
+    learnMoreHref: '/extracurricular-activities',
     image: '/images/megamenu/Foley2019BeTheDifference0092_crop2.jpg',
     imageAlt: 'Student Life',
     links: [
@@ -175,7 +175,7 @@ export const MEGA_MENUS: MegaMenuPanel[] = [
     title: 'Athletics',
     description:
       "Bishop Foley Catholic's mission and ministry is to form young minds, get to know and love Christ, while at the same time receiving an excellent academic education. BFC is a warm and welcoming community that offers many opportunities for growth in academic excellence, friendships, teamwork, and faith.",
-    learnMoreHref: '/Athletics',
+    learnMoreHref: '/athletics',
     image: '/images/megamenu/Athletics_AthleticNews_crop2.jpg',
     imageAlt: 'Athletics',
     links: [
@@ -197,7 +197,7 @@ export const MEGA_MENUS: MegaMenuPanel[] = [
     title: 'Faith',
     description:
       'Bishop Foley Catholic High school strives to be a Christ-centered school that encourages students and staff to live as missionary disciples. We accomplish this mission by rooting our day in countless opportunities to pray, serve and learn.',
-    learnMoreHref: '/Foley-Faith',
+    learnMoreHref: '/foley-faith',
     image: '/images/megamenu/megamenuabout.png',
     imageAlt: 'Faith',
     links: [
@@ -215,7 +215,7 @@ export const MEGA_MENUS: MegaMenuPanel[] = [
     title: 'Alumni',
     description:
       'Foley alumni, parents, faculty, staff and friends of our beloved school understand the value of a Bishop Foley Catholic education. We are ever grateful to those who support our Mission, which is to provide a Christ-centered environment that emphasizes academic excellence to develop the whole person in mind, body and spirit.',
-    learnMoreHref: '/Alumni',
+    learnMoreHref: '/alumni',
     image: '/images/megamenu/Alumni_crop2.jpg',
     imageAlt: 'Alumni',
     links: [
@@ -235,7 +235,7 @@ export const FOOTER_QUICK_LINKS: NavLink[] = [
   { label: 'Academics & Arts', href: '/academics-departments' },
   { label: 'Athletics', href: '/athletics' },
   { label: 'Faith', href: '/foley-faith' },
-  { label: 'Alumni', href: '/alumni-actions' },
+  { label: 'Alumni', href: '/alumni' },
 ];
 
 export const FOOTER_SOCIAL_LINKS = [

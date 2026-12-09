@@ -7,6 +7,22 @@
 @font-face {
   font-family: "ITC Leawood W03 Bold";
   src: url("/fonts/5720418/899ea844-d2fe-40af-890e-71ab863c3b0c.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Leawood W03 Bold";
+  src: url("/fonts/5720418/899ea844-d2fe-40af-890e-71ab863c3b0c.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Leawood W03 Bold";
+  src: url("/fonts/5720418/899ea844-d2fe-40af-890e-71ab863c3b0c.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {

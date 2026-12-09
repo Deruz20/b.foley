@@ -41,7 +41,7 @@ export function initSiteInteractions(): void {
   };
 
   const openMegaMenu = (triggerCls: string, triggerLink?: Element) => {
-    if (!megaMenuEl || window.innerWidth < 1300) return;
+    if (!megaMenuEl || window.innerWidth < 1024) return;
     if (closeTimer) {
       window.clearTimeout(closeTimer);
       closeTimer = null;
@@ -69,11 +69,13 @@ export function initSiteInteractions(): void {
     el.addEventListener('mouseenter', () => openMegaMenu(triggerCls, el));
     el.addEventListener('focus', () => openMegaMenu(triggerCls, el));
     el.addEventListener('click', (e) => {
-      e.preventDefault();
       const targetPanel = megaMenuEl?.querySelector(`.${menuMap[triggerCls]}`) as HTMLElement | null;
       const isOpen = megaMenuEl?.style.display === 'block' && targetPanel?.style.display === 'block';
-      if (isOpen) hideMegaMenus();
-      else openMegaMenu(triggerCls, el);
+      // On touch or closed state (without hover), open MegaMenu first; second click navigates
+      if (!isOpen && window.matchMedia('(hover: none)').matches) {
+        e.preventDefault();
+        openMegaMenu(triggerCls, el);
+      }
     });
     el.addEventListener('mouseleave', scheduleHideMegaMenu);
   });
@@ -140,26 +142,34 @@ export function initSiteInteractions(): void {
   burgerOpen?.addEventListener('click', openMobileMenu);
   mobileClosers.forEach((el) => el.addEventListener('click', closeMobileMenu));
 
-  document.querySelectorAll('.mobileMenuOne .accordionBtn, .mw-accordion .accordionBtn').forEach((btn) => {
+  document.querySelectorAll('.accordion.active > .accordionWrap > .accordionContent').forEach((el) => {
+    (el as HTMLElement).style.display = 'block';
+  });
+
+  document.querySelectorAll('.accordion .accordionBtn, .accordionBtn').forEach((btn) => {
     btn.addEventListener('click', () => {
+      const accordionEl = btn.closest('.accordion');
       const wrap = btn.closest('.accordionWrap');
       const content = wrap?.querySelector('.accordionContent') as HTMLElement | null;
       if (!content) return;
-      const isOpen = content.style.display === 'block';
-      // Close siblings inside mobile drawer
+      const isOpen = accordionEl?.classList.contains('active') || content.style.display === 'block';
+      // Close siblings only inside mobile drawer or explicit accordionGroup
       const container = btn.closest('.mobileMenuNav, .accordionGroup');
       container?.querySelectorAll('.accordionWrap').forEach((sib) => {
         if (sib !== wrap) {
           sib.classList.remove('active');
+          sib.closest('.accordion')?.classList.remove('active');
           const c = sib.querySelector('.accordionContent') as HTMLElement | null;
           if (c) c.style.display = 'none';
         }
       });
       if (isOpen) {
         wrap?.classList.remove('active');
+        accordionEl?.classList.remove('active');
         content.style.display = 'none';
       } else {
         wrap?.classList.add('active');
+        accordionEl?.classList.add('active');
         content.style.display = 'block';
       }
     });
@@ -251,9 +261,11 @@ export function initSiteInteractions(): void {
         const el = p as HTMLElement;
         if (el.getAttribute('data-tab') === key) {
           el.style.display = 'block';
+          el.classList.add('active');
           runCountUp(el);
         } else {
           el.style.display = 'none';
+          el.classList.remove('active');
         }
       });
       if (tabsLeft) {
@@ -375,7 +387,8 @@ export function initSiteInteractions(): void {
     if (e.target === tyPopup) closeThankYouModal();
   });
 
-  document.querySelectorAll('form[data-bfc-form]').forEach((form) => {
+  document.querySelectorAll('form[data-bfc-form], main form:not([action="/search"]):not(#pageSearchForm)').forEach((form) => {
+    form.removeAttribute('onsubmit');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const formEl = form as HTMLFormElement;
@@ -389,9 +402,125 @@ export function initSiteInteractions(): void {
       }
       if (statusBox) statusBox.textContent = '';
       formEl.reset();
+      formEl.closest('.mdPopupWrap')?.classList.remove('open');
       if (tyPopup) tyPopup.style.display = 'flex';
     });
   });
+
+  // Interior Sidebars (.sidebarOpen / .sidebarClose + active link highlight)
+  const currentPath = (window.location.pathname.replace(/\/+$/, '') || '/').toLowerCase();
+  document.querySelectorAll('.leftMenu a').forEach((a) => {
+    const href = (a.getAttribute('href') || '').replace(/\/+$/, '').toLowerCase();
+    if (href && href === currentPath) {
+      a.classList.add('active');
+      a.closest('li')?.classList.add('current', 'active');
+    }
+  });
+  document.querySelectorAll('.sidebarOpen').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      btn.closest('.sidebar')?.querySelector('.sidebarSide')?.classList.toggle('active');
+    });
+  });
+  document.querySelectorAll('.sidebarClose').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      btn.closest('.sidebarSide')?.classList.remove('active');
+    });
+  });
+
+  // Staff Directory & Popup Modals (.mdPopupWrap)
+  document.querySelectorAll('.mdBtn, [data-md-popup], .foleyContact-open, .foleyContact-open a').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const holder = btn.closest('.foleyContact-open') || btn;
+      const recipient = holder.getAttribute('rel-title') || '';
+      const block = btn.closest('.contentArea, .mwPageBlock');
+      const next =
+        block?.querySelector('.mdPopupWrap') ||
+        block?.nextElementSibling?.querySelector('.mdPopupWrap') ||
+        document.querySelector('.mdPopupWrap');
+      if (next) {
+        if (recipient) {
+          const h = next.querySelector('h2, h3, h4, .Caption') as HTMLElement | null;
+          if (h && !h.dataset.origTitle) h.dataset.origTitle = h.textContent || 'Contact';
+          if (h) h.textContent = `${h.dataset.origTitle} — ${recipient}`;
+        }
+        next.classList.add('open');
+      }
+    });
+  });
+  document.querySelectorAll('.mdPopupWrap .mdClose, .mdPopupWrap').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      const wrap = el.classList.contains('mdPopupWrap') ? el : el.closest('.mdPopupWrap');
+      if (el.classList.contains('mdPopupWrap') && e.target !== wrap) return;
+      wrap?.classList.remove('open');
+    });
+  });
+
+  // Donate payment tabs (.paymentOptionsTabs .tab)
+  document.querySelectorAll('.paymentOptionsTabs .tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const wrap = tab.closest('.paymentOptionsTabs');
+      wrap?.querySelectorAll('.tab').forEach((t) => t.classList.remove('active', 'selected'));
+      tab.classList.add('active', 'selected');
+    });
+  });
+
+  // Photo Lightbox Modal
+  const lbModal = document.getElementById('bfcLightboxModal');
+  const lbImg = document.getElementById('bfcLightboxImg') as HTMLImageElement | null;
+  const closeLbModal = () => {
+    if (lbModal) lbModal.style.display = 'none';
+  };
+  document.querySelectorAll('a[data-lightbox-img]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const src = a.getAttribute('data-lightbox-img') || a.getAttribute('href') || '';
+      if (lbModal && lbImg && src) {
+        lbImg.src = src;
+        lbModal.style.display = 'flex';
+      }
+    });
+  });
+  lbModal?.querySelector('.bfc-lightbox-close')?.addEventListener('click', closeLbModal);
+  lbModal?.addEventListener('click', (e) => {
+    if (e.target === lbModal) closeLbModal();
+  });
+
+  // Calendar Widget toolbar interactions
+  document.querySelectorAll('.bfc-cal-card').forEach((card) => {
+    const titleEl = card.querySelector('.bfc-cal-title');
+    const viewBtns = card.querySelectorAll('.bfc-cal-btn-group:last-of-type .bfc-cal-btn');
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    const ranges = ['Aug 30 – Sep 5, 2026', 'Sep 6 – Sep 12, 2026', 'Sep 13 – Sep 19, 2026'];
+    let rangeIdx = 0;
+    const prev = card.querySelector('[aria-label="Previous week"]');
+    const next = card.querySelector('[aria-label="Next week"]');
+    const todayBtn = Array.from(card.querySelectorAll('.bfc-cal-btn')).find((b) => b.textContent?.trim() === 'Today');
+    prev?.addEventListener('click', () => {
+      rangeIdx = (rangeIdx - 1 + ranges.length) % ranges.length;
+      if (titleEl) titleEl.textContent = ranges[rangeIdx];
+    });
+    next?.addEventListener('click', () => {
+      rangeIdx = (rangeIdx + 1) % ranges.length;
+      if (titleEl) titleEl.textContent = ranges[rangeIdx];
+    });
+    todayBtn?.addEventListener('click', () => {
+      rangeIdx = 0;
+      if (titleEl) titleEl.textContent = ranges[0];
+    });
+  });
+
+  // Immediately reveal in-viewport AOS blocks cleanly without lag
+  window.setTimeout(() => {
+    document.querySelectorAll('[data-aos]').forEach((el) => el.classList.add('aos-animate'));
+  }, 150);
 
   // 12. Lightweight AOS scroll reveal without invisible traps
   const aosEls = document.querySelectorAll('[data-aos]');
@@ -421,6 +550,7 @@ export function initSiteInteractions(): void {
       hideMegaMenus();
       closeVideoModal();
       closeThankYouModal();
+      closeLbModal();
       closeMobileMenu();
     }
   });
