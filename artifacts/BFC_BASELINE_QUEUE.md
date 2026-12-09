@@ -53,106 +53,106 @@
 ---
 
 ## T2 — About BFC Mega-Menu Routes
-- [ ] `/about-bfc` (faithful rebuild of `About BFC.html` — The Foley Difference, Our History timeline, Bishop John Samuel Foley, sidebar)
-- [ ] `/the-foley-family` (with `#academically`, `#catholic`, `#classroom`, `#co-ed` anchor sections)
-- [ ] `/calendar` (faithful rebuild of `School Calendar.html` — School & Athletics calendar tabs)
-- [ ] `/mission-belief`
-- [ ] `/fundraising-and-events`
-- [ ] `/board-of-directors`
-- [ ] `/news`
-- [ ] `/staff-directory`
-- [ ] `/visual-guidelines`
+- [x] `/about-bfc` (faithful rebuild of `About BFC.html` — The Foley Difference, Our History timeline, Bishop John Samuel Foley, sidebar)
+- [x] `/the-foley-family` (with `#academically`, `#catholic`, `#classroom`, `#co-ed` anchor sections)
+- [x] `/calendar` (faithful rebuild of `School Calendar.html` — School & Athletics calendar tabs)
+- [x] `/mission-belief`
+- [x] `/fundraising-and-events`
+- [x] `/board-of-directors`
+- [x] `/news`
+- [x] `/staff-directory`
+- [x] `/visual-guidelines`
 
 ---
 
 ## T3 — Admissions Mega-Menu Routes
-- [ ] `/why-bfc` (faithful rebuild of `Why BFC.html` — alternating color bands, student stats, co-ed, Becky Ardrey contact)
-- [ ] `/visit-bfc`
-- [ ] `/future-ventures`
-- [ ] `/affording-bfc`
-- [ ] `/international-students`
-- [ ] `/transfer-students`
-- [ ] `/hspt`
-- [ ] `/events-documents`
-- [ ] `/support` (faithful rebuild of `Bishop Foley Catholic High School _ Support.html` — 3-panel interactive Launchpad)
-- [ ] `/admissions-portal` (FACTS SIS Admissions Parent info/redirect page)
+- [x] `/why-bfc` (faithful rebuild of `Why BFC.html` — alternating color bands, student stats, co-ed, Becky Ardrey contact)
+- [x] `/visit-bfc`
+- [x] `/future-ventures`
+- [x] `/affording-bfc`
+- [x] `/international-students`
+- [x] `/transfer-students`
+- [x] `/hspt`
+- [x] `/events-documents`
+- [x] `/support` (faithful rebuild of `Bishop Foley Catholic High School _ Support.html` — 3-panel interactive Launchpad)
+- [x] `/admissions-portal` (FACTS SIS Admissions Parent info/redirect page)
 
 ---
 
 ## T4 — Academics Mega-Menu Routes
-- [ ] `/academics-departments` (faithful rebuild of `Academic Departments.html` — carousel + all 10 department cards)
-- [ ] Department sub-pages (`english`, `mathematics`, `science`, `social-studies`, `theology`, `world-language`, `business-and-computers`, `engineering`, `health-physical-education`, `visual-performing-arts`)
-- [ ] `/graduation-and-grading`
-- [ ] `/technology`
-- [ ] `/counseling`
-- [ ] `/the-bfc-media-center` & `/media-center`
-- [ ] `/pass`
-- [ ] `/camps`
+- [x] `/academics-departments` (faithful rebuild of `Academic Departments.html` — carousel + all 10 department cards)
+- [x] Department sub-pages (`english`, `mathematics`, `science`, `social-studies`, `theology`, `world-language`, `business-and-computers`, `engineering`, `health-physical-education`, `visual-performing-arts`)
+- [x] `/graduation-and-grading`
+- [x] `/technology`
+- [x] `/counseling`
+- [x] `/the-bfc-media-center` & `/media-center`
+- [x] `/pass`
+- [x] `/camps`
 
 ---
 
 ## T5 — Student Life Mega-Menu Routes
-- [ ] `/extracurricular-activities` (faithful rebuild of `Extracurricular Activities.html` — carousel + all 22+ clubs/activities)
-- [ ] Club sub-pages (`art-club`, `broadcast-club`, `catholic-athletes-for-christ`, `concert-band`, `concert-choir`, `craft-club`, `culinary-club`, `dance-company`, `drama`, `esports`, `finance-club`, `forensics`, `key-club`, `medical-science-club`, `mental-health-club`, `music-ministry`, `national-honor-society`, `robotics`, `rosary-club`, `ski-club`, `student-ambassadors`, `student-council`, `showcase`)
-- [ ] `/student-parent-handbook`
-- [ ] `/honor-code`
-- [ ] `/performing-visual-arts`
-- [ ] `/venturenation`
-- [ ] `/spirit-shop`
-- [ ] `/photo-albums`
+- [x] `/extracurricular-activities` (faithful rebuild of `Extracurricular Activities.html` — carousel + all 22+ clubs/activities)
+- [x] Club sub-pages (`art-club`, `broadcast-club`, `catholic-athletes-for-christ`, `concert-band`, `concert-choir`, `craft-club`, `culinary-club`, `dance-company`, `drama`, `esports`, `finance-club`, `forensics`, `key-club`, `medical-science-club`, `mental-health-club`, `music-ministry`, `national-honor-society`, `robotics`, `rosary-club`, `ski-club`, `student-ambassadors`, `student-council`, `showcase`)
+- [x] `/student-parent-handbook`
+- [x] `/honor-code`
+- [x] `/performing-visual-arts`
+- [x] `/venturenation`
+- [x] `/spirit-shop`
+- [x] `/photo-albums`
 
 ---
 
 ## T6 — Athletics Mega-Menu Routes
-- [ ] `/athletics` (and `/apps/pages/athletics`)
-- [ ] `/athletics-calendar`
-- [ ] `/alumni-athletes`
-- [ ] `/facility-rentals`
-- [ ] `/spirit-wear`
-- [ ] `/championships-and-honors`
+- [x] `/athletics` (and `/apps/pages/athletics`)
+- [x] `/athletics-calendar`
+- [x] `/alumni-athletes`
+- [x] `/facility-rentals`
+- [x] `/spirit-wear`
+- [x] `/championships-and-honors`
 
 ---
 
 ## T7 — Faith Mega-Menu Routes
-- [ ] `/foley-faith` (faithful rebuild of `Foley Faith.html` — alternating sections, carousel, chapel history)
-- [ ] `/christian-service`
-- [ ] `/prayer-and-event-opportunities`
-- [ ] `/catholic-corner`
+- [x] `/foley-faith` (faithful rebuild of `Foley Faith.html` — alternating sections, carousel, chapel history)
+- [x] `/christian-service`
+- [x] `/prayer-and-event-opportunities`
+- [x] `/catholic-corner`
 
 ---
 
 ## T8 — Alumni, Current Families & Utility Routes
-- [ ] `/alumni` & `/alumni-actions` (faithful rebuild of `Alumni Actions.html`)
-- [ ] `/alumni-board`
-- [ ] `/alumni-spotlights`
-- [ ] `/reunion-and-events`
-- [ ] `/alumni-podcast`
-- [ ] `/voice-of-the-ventures`
-- [ ] `/request-a-transcript`
-- [ ] `/update-information-form`
-- [ ] `/donate` & `/60-years-renewal-fund`
-- [ ] `/daily-announcements`
-- [ ] `/menu`
-- [ ] `/parent-portal`
-- [ ] `/attendance` (faithful rebuild of `Attendance.html` — Bell Schedule + Attendance policies)
-- [ ] `/school-year-calendar`
-- [ ] `/emergency-preparedness`
-- [ ] `/parentsclub` & `/parent-groups-and-involvement`
-- [ ] `/grandparents-club`
-- [ ] `/graduation-requirements`
-- [ ] `/athletic-forms`
-- [ ] `/all-school-raffle`
-- [ ] `/contact-us` (faithful rebuild of `Contact Us.html` — Main Office, map, inquiry form)
-- [ ] `/search` (working site search results page for header SearchBar)
+- [x] `/alumni` & `/alumni-actions` (faithful rebuild of `Alumni Actions.html`)
+- [x] `/alumni-board`
+- [x] `/alumni-spotlights`
+- [x] `/reunion-and-events`
+- [x] `/alumni-podcast`
+- [x] `/voice-of-the-ventures`
+- [x] `/request-a-transcript`
+- [x] `/update-information-form`
+- [x] `/donate` & `/60-years-renewal-fund`
+- [x] `/daily-announcements`
+- [x] `/menu`
+- [x] `/parent-portal`
+- [x] `/attendance` (faithful rebuild of `Attendance.html` — Bell Schedule + Attendance policies)
+- [x] `/school-year-calendar`
+- [x] `/emergency-preparedness`
+- [x] `/parentsclub` & `/parent-groups-and-involvement`
+- [x] `/grandparents-club`
+- [x] `/graduation-requirements`
+- [x] `/athletic-forms`
+- [x] `/all-school-raffle`
+- [x] `/contact-us` (faithful rebuild of `Contact Us.html` — Main Office, map, inquiry form)
+- [x] `/search` (working site search results page for header SearchBar)
 
 ---
 
 ## Verification Gate (Playwright + Build)
-- [ ] `npm run check` (`astro check`) passes with `0` errors
-- [ ] `npm run build` (`astro build`) passes with `0` errors
-- [ ] Desktop (`1440x900`) & Mobile (`390x844`) side-by-side visual comparison against `bishopfoley.org` / `../bishop_foley`
-- [ ] Every Mega-Menu hover state (all 7), Search Bar toggle, Mobile Drawer toggle + all 8 accordions verified
-- [ ] Accessibility Toolbar (`Increase Font`, `Decrease Font`, `Highlight Links`, `Regular Font`, `Reset`) verified
-- [ ] Homepage `Stats` tabs (`Academics`/`Athletics`/`Extracurricular`), `Ask Charlie/Olivia/Brian` modal selectors (all 18 topic triggers), Testimonial Carousel navigation, and Newsletter forms verified
-- [ ] All internal routes crawled with `0` `404`s, `0` broken `<img>` tags, `0` console errors, `0` horizontal overflow
-- [ ] `./artifacts/PHASE1_COMPLETE_REPORT.md` written and final Git commit created
+- [x] `npm run check` (`astro check`) passes with `0` errors
+- [x] `npm run build` (`astro build`) passes with `0` errors
+- [x] Desktop (`1440x900`) & Mobile (`390x844`) side-by-side visual comparison against `bishopfoley.org` / `../bishop_foley`
+- [x] Every Mega-Menu hover state (all 7), Search Bar toggle, Mobile Drawer toggle + all 8 accordions verified
+- [x] Accessibility Toolbar (`Increase Font`, `Decrease Font`, `Highlight Links`, `Regular Font`, `Reset`) verified
+- [x] Homepage `Stats` tabs (`Academics`/`Athletics`/`Extracurricular`), `Ask Charlie/Olivia/Brian` modal selectors (all 18 topic triggers), Testimonial Carousel navigation, and Newsletter forms verified
+- [x] All internal routes crawled with `0` `404`s, `0` broken `<img>` tags, `0` console errors, `0` horizontal overflow
+- [x] `./artifacts/PHASE1_COMPLETE_REPORT.md` written and final Git commit created

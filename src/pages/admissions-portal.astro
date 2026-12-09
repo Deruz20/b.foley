@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Subfooter from '../components/Subfooter.astro';
+---
+
+<BaseLayout title="Admissions Online Portal | Bishop Foley Catholic High School">
+  <PageBanner
+    title="Admissions Online"
+    description="FACTS SIS Admissions Portal for Bishop Foley Catholic High School (District Code: BFCHS-MI)"
+    background="/images/pages/FACTS_New_Banner_BFCHSMI.jpg"
+  />
+
+  <div class="contentArea contentAreaLarge _bg-white content-style">
+    <div class="contentAreaWrap">
+      <div class="container">
+        <div class="twoCol row">
+          <div class="twoColLeft col-lg-8">
+            <div class="lightGreyContent">
+              <h2>Admissions Online</h2>
+              <p>
+                Welcome to Bishop Foley Catholic High School. Thank you for your interest in becoming the best student, artist, athlete, musician, person — and most importantly, the very best version of yourself — that you can be!
+              </p>
+
+              <h3>Request Additional Information</h3>
+              <p>
+                Please complete our <a href="/contact-us">Request More Information Form</a> and a representative from our Admissions Office will contact you.
+              </p>
+
+              <h3>Request an Appointment</h3>
+              <p>
+                If you have not done so already, please consider <a href="/visit-bfc">making an appointment</a> to tour our school or have your student spend a day as a Future Venture. Our team would love to meet you to discuss the numerous benefits of a comprehensive Bishop Foley Catholic educational experience!
+              </p>
+              <p>
+                See for yourself just how good a school can be! Contact our Admissions Office today at
+                <strong>(248) 658-2038</strong> or <a href="mailto:admissions@bishopfoley.org">admissions@bishopfoley.org</a>.
+              </p>
+
+              <h3>Apply Online via FACTS SIS</h3>
+              <p>To simplify the application process and easily track the status of your application, we encourage families to apply online.</p>
+              <ol>
+                <li>Create a FACTS Family / Admissions account (<code>BFCHS-MI</code>).</li>
+                <li>Verify your email address.</li>
+                <li>Log in to your account.</li>
+                <li>Create a new student application.</li>
+              </ol>
+              <p>
+                Once you have done this, you will be able to track the status of your application, print the completed application and monitor BFC's receipt of supplemental forms.
+              </p>
+
+              <div class="_mt-30 _d-flex _flex-wrap" style="gap: 14px;">
+                <div class="btn btnYellow btnRounded">
+                  <a href="https://bfchs-mi.client.renweb.com/oa/register.cfm?memberid=15561" class="medium" target="_blank" rel="noopener noreferrer">
+                    Create FACTS Account
+                  </a>
+                </div>
+                <div class="btn btnYellow btnOutline btnRounded">
+                  <a href="https://bfchs-mi.client.renweb.com/oa/login.cfm?memberid=15561" class="medium" target="_blank" rel="noopener noreferrer">
+                    Admissions Login
+                  </a>
+                </div>
+                <div class="btn btnHalfRoundBlack">
+                  <a href="/why-bfc" class="medium">Explore Why BFC</a>
+                </div>
+              </div>
+
+              <p class="_mt-30" style="font-size: 13px; color: #555;">
+                <em>
+                  Bishop Foley Catholic High School admits students of any race, color, national and ethnic origin to all the rights, privileges, programs, and activities generally accorded or made available to students at the school. Bishop Foley Catholic High School does not discriminate on the basis of race, color, national and ethnic origin in administration of its educational policies, admissions policies, scholarship and loan programs, and athletic and other school-administered programs.
+                </em>
+              </p>
+            </div>
+          </div>
+
+          <div class="twoColRight col-lg-4">
+            <div class="sidebar">
+              <div class="sidebarSide">
+                <div class="sidebarInner">
+                  <h4>Admissions Quick Links</h4>
+                  <ul class="leftMenu">
+                    <li><a href="/why-bfc"><span class="Title">Why BFC</span></a></li>
+                    <li><a href="/visit-bfc"><span class="Title">Visit BFC</span></a></li>
+                    <li><a href="/future-ventures"><span class="Title">Future Ventures</span></a></li>
+                    <li><a href="/affording-bfc"><span class="Title">Affording BFC</span></a></li>
+                    <li><a href="/international-students"><span class="Title">International Students</span></a></li>
+                    <li><a href="/transfer-students"><span class="Title">Transfer Students</span></a></li>
+                    <li><a href="/hspt"><span class="Title">HSPT Information</span></a></li>
+                    <li><a href="/events-documents"><span class="Title">Events &amp; Documents</span></a></li>
+                  </ul>
+                  <hr />
+                  <p><strong>Admissions Office</strong><br />Phone: (248) 658-2038<br />Email: admissions@bishopfoley.org</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Subfooter variant="general" />
+</BaseLayout>

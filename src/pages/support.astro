@@ -1,0 +1,83 @@
+---
+import '../styles/fonts.css';
+import '../styles/support.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bishop Foley Catholic High School | Support</title>
+    <link rel="shortcut icon" href="/favicon.ico" />
+  </head>
+  <body class="support-body">
+    <header class="support-header">
+      <h1 class="support-title">Support Bishop Foley Catholic High School</h1>
+      <div class="support-mark">Venture Forward</div>
+    </header>
+
+    <a class="support-tooltip-link" href="/">
+      <div class="support-tooltip-box">Back to BFC Website</div>
+    </a>
+
+    <main class="support-launchpad is-hovering" aria-label="Support Bishop Foley Catholic High School">
+      <a class="support-panel" href="/donate" aria-label="Donate to Bishop Foley Catholic High School">
+        <img src="/images/pages/Support_WaystoGive-0001.jpg" alt="Students studying together in a classroom" />
+        <section class="support-panel-content">
+          <p class="support-panel-kicker">Give</p>
+          <div class="support-panel-title">Donate to BFC</div>
+          <p class="support-panel-description">
+            Support Bishop Foley Catholic High School and help sustain our mission of forming students spiritually and academically.
+          </p>
+          <span class="support-button">Give Now</span>
+        </section>
+      </a>
+
+      <a class="support-panel is-active" href="/fundraising-and-events" aria-label="Attend a Bishop Foley Catholic High School event">
+        <img src="/images/pages/Support_Fundraising_GolfOuting-0001.jpg" alt="Guests gathered for a formal event" />
+        <section class="support-panel-content">
+          <p class="support-panel-kicker">Community</p>
+          <div class="support-panel-title">Attend an Event</div>
+          <p class="support-panel-description">
+            Join us for school events, fundraisers, and community gatherings that bring the Foley Family together and support our mission.
+          </p>
+          <span class="support-button">View Events</span>
+        </section>
+      </a>
+
+      <a
+        class="support-panel"
+        href="/60-years-renewal-fund"
+        aria-label="Support Foley for the Future through the Renewal Fund or Club 1965 monthly giving."
+      >
+        <img src="/images/pages/Foley2019BeTheDifference0092.jpg" alt="Students and volunteers gathered together" />
+        <section class="support-panel-content">
+          <p class="support-panel-kicker">Foley For The Future</p>
+          <div class="support-panel-title">Renewal Fund</div>
+          <p class="support-panel-description">
+            Support us by contributing to our renewal fund or contributing to our Club 1965 monthly giving. This helps us continue to provide an exceptional, affordable Catholic education.
+          </p>
+          <span class="support-button">Explore Giving Opportunities</span>
+        </section>
+      </a>
+    </main>
+
+    <script>
+      const launchpad = document.querySelector('.support-launchpad');
+      const panels = document.querySelectorAll('.support-panel');
+      panels.forEach((panel) => {
+        panel.addEventListener('mouseenter', () => {
+          panels.forEach((p) => p.classList.remove('is-active'));
+          launchpad?.classList.add('is-hovering');
+          panel.classList.add('is-active');
+        });
+        panel.addEventListener('focus', () => {
+          panels.forEach((p) => p.classList.remove('is-active'));
+          launchpad?.classList.add('is-hovering');
+          panel.classList.add('is-active');
+        });
+      });
+    </script>
+  </body>
+</html>

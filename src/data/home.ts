@@ -61,17 +61,17 @@ export const VENTURE_DATA = {
     {
       title: 'Academics',
       image: '/images/Academics.png',
-      href: '/Academics-departments',
+      href: '/academics-departments',
     },
     {
       title: 'Athletics',
       image: '/images/Athletics.png',
-      href: '/Athletics',
+      href: '/athletics',
     },
     {
       title: 'Extracurricular',
       image: '/images/Extracurricular.png',
-      href: '/Extracurricular-Activities',
+      href: '/extracurricular-activities',
     },
   ] as VentureCard[],
 };
@@ -165,7 +165,7 @@ export const STATS_DATA = {
 export const EXPERIENCE_CTA = {
   heading: 'Experience',
   subHeading: 'Bishop Foley Catholic',
-  primaryCta: { label: 'Plan a Visit', href: '/Visit-BFC' },
+  primaryCta: { label: 'Plan a Visit', href: '/visit-bfc' },
   secondaryCta: { label: 'Virtual Tour', href: 'https://tour.bishopfoley.org/', target: '_blank' as const },
 };
 
@@ -327,6 +327,6 @@ export const SUBFOOTER_DATA = {
   headingLine1: 'Your future is bright',
   headingLine2: 'with Bishop Foley Catholic',
   primaryCta: { label: 'Apply Now', href: '/admissions-portal' },
-  secondaryCta: { label: 'Plan a Visit', href: '/Visit-BFC' },
-  tertiaryCta: { label: 'EXPLORE ACADEMICS', href: '/Academics-departments' },
+  secondaryCta: { label: 'Plan a Visit', href: '/visit-bfc' },
+  tertiaryCta: { label: 'EXPLORE ACADEMICS', href: '/academics-departments' },
 };

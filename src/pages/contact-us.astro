@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Subfooter from '../components/Subfooter.astro';
+---
+
+<BaseLayout title="Contact Us | Bishop Foley Catholic High School">
+  <PageBanner
+    title="Contact Us"
+    background="/images/cache/fef3945cf89db30cbc9c828ceb25588b.jpg"
+  />
+
+  <div class="contentArea contentAreaLarge _bg-white content-style">
+    <div class="contentAreaWrap">
+      <div class="container">
+        <div class="twoCol row">
+          <div class="twoColLeft col-lg-5 _mb-30">
+            <h2>Contact Main Office</h2>
+            <h3>How to Reach Us</h3>
+            <p>
+              <strong>Bishop Foley Catholic High School</strong><br />
+              32000 Campbell Rd<br />
+              Madison Heights, MI 48071
+            </p>
+            <p>
+              <strong>Phone:</strong> <a href="tel:2485851210">(248) 585-1210</a><br />
+              <strong>Fax:</strong> (248) 585-3667<br />
+              <strong>Email:</strong> <a href="mailto:MainOffice@BishopFoley.org">MainOffice@BishopFoley.org</a>
+            </p>
+            <hr />
+            <h4>Department Directory</h4>
+            <p>
+              Looking for a specific teacher, counselor, or administrator? View our full <a href="/staff-directory">Staff Directory</a> or explore <a href="/attendance">Attendance &amp; Bell Schedule</a> information.
+            </p>
+          </div>
+
+          <div class="twoColRight col-lg-7">
+            <div class="lightGreyContent" style="padding: 40px;">
+              <h3>Get In Touch</h3>
+              <form id="contactUsForm" data-bfc-form="contact" method="post">
+                <div class="mwFormStatus" aria-live="polite"></div>
+                <table class="Dialog Tall">
+                  <tbody>
+                    <tr>
+                      <td>
+                        <label for="contact_name"><strong>Name *</strong></label>
+                        <div class="mwInput text">
+                          <input
+                            id="contact_name"
+                            type="text"
+                            name="contact_name"
+                            placeholder="Name *"
+                            class="mw"
+                            required
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <label for="contact_email"><strong>Email *</strong></label>
+                        <div class="mwInput text">
+                          <input
+                            id="contact_email"
+                            type="email"
+                            name="email"
+                            placeholder="jsmith@gmail.com *"
+                            class="mw"
+                            required
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <label for="contact_message"><strong>Message *</strong></label>
+                        <div class="mwInput textarea">
+                          <textarea
+                            id="contact_message"
+                            name="contact_message"
+                            rows="5"
+                            placeholder="How can we help you?"
+                            class="mw"
+                            style="padding: 10px 14px; border: 1px solid #ccc; border-radius: 4px; width: 100%;"
+                            required
+                          ></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="mwInput button mwFormSubmit" style="margin-top: 12px;">
+                          <input type="submit" value="Send Message" class="btn btnYellow btnRounded medium" style="border: none; padding: 12px 28px; cursor: pointer; font-weight: 700;" />
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Subfooter variant="general" />
+</BaseLayout>

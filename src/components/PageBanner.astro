@@ -1,0 +1,33 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  background?: string;
+}
+
+const {
+  title,
+  description = '',
+  background = '/images/cache/7429702240f68f1d85da8c36c2049769.jpg',
+} = Astro.props;
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div
+      class="pageBanner pageBannerSimple"
+      style={`background: url('${background}') center center no-repeat; background-size: cover !important;`}
+    >
+      <div class="pageBannerWrap">
+        <div class="pageBannerContent">
+          <div class="container">
+            <div class="pageBannerInner">
+              <h1 class="pageBannerTitle">{title}</h1>
+              {description && <p>{description}</p>}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

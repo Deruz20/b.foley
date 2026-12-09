@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CalendarWidget from '../components/CalendarWidget.astro';
+import Subfooter from '../components/Subfooter.astro';
+import { SCHOOL_CALENDAR_EVENTS, ATHLETICS_CALENDAR_EVENTS } from '../data/home';
+---
+
+<BaseLayout title="School Calendar | Bishop Foley Catholic High School">
+  <div class="mwPageBlock Include">
+    <div class="blockContents">
+      <div class="contentArea contentAreaLarge _bg-gray-darkest content-style">
+        <div class="contentAreaWrap">
+          <div class="container">
+            <h1 style="text-align: center; color: #fff; margin-bottom: 10px;">Foley Calendar</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mwPageBlock Include">
+    <div class="blockContents">
+      <div class="container _py-40">
+        <div class="tabs tabsTwo content-style">
+          <div class="tabsWrap">
+            <div class="tabsNavs">
+              <div class="tabsNavsWrap" role="tablist" aria-label="Calendar views">
+                <a href="#school-calendar" class="tabsNav active" data-tab-target="school" role="tab" aria-selected="true">
+                  <p><strong>School Calendar</strong></p>
+                </a>
+                <a href="#athletics-calendar" class="tabsNav" data-tab-target="athletics" role="tab" aria-selected="false">
+                  <p><strong>Athletics Calendar</strong></p>
+                </a>
+              </div>
+            </div>
+
+            <div class="tabsContents _mt-30">
+              <div class="tabsContent" data-tab-panel="school" style="display: block;">
+                <h2 style="text-align: center; margin-bottom: 12px;">School Calendar</h2>
+                <p style="text-align: center; color: #555; margin-bottom: 24px;">
+                  School masses, uniform days, clubs, drama auditions, and academic breaks at Bishop Foley Catholic High School.
+                </p>
+                <CalendarWidget title="School Calendar" events={SCHOOL_CALENDAR_EVENTS} />
+                <div class="_mt-20" style="text-align: center;">
+                  <a href="/school-year-calendar" class="btn btnYellow btnRounded medium">
+                    View Full School Year Dates
+                  </a>
+                </div>
+              </div>
+
+              <div class="tabsContent" data-tab-panel="athletics" style="display: none;">
+                <h2 style="text-align: center; margin-bottom: 12px;">Athletics Calendar</h2>
+                <p style="text-align: center; color: #555; margin-bottom: 24px;">
+                  Upcoming Venture game schedules, varsity matchups, and home/away athletic contests.
+                </p>
+                <CalendarWidget title="Athletics Calendar" events={ATHLETICS_CALENDAR_EVENTS} />
+                <div class="_mt-20" style="text-align: center;">
+                  <a href="/athletics" class="btn btnYellow btnRounded medium">
+                    Explore Venture Athletics
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Subfooter variant="home" />
+</BaseLayout>

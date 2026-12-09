@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Subfooter from '../components/Subfooter.astro';
+import { MEGA_MENUS, CURRENT_FAMILIES_LINKS, UTILITY_LEFT_LINKS, UTILITY_RIGHT_LINKS } from '../data/navigation';
+import subpagesRaw from '../data/subpages.json';
+
+interface RawPage {
+  title: string;
+  banner?: { title?: string; description?: string } | null;
+}
+
+const navItems = [
+  ...MEGA_MENUS.flatMap((m) => [
+    { title: m.title, category: 'Main Section', href: m.learnMoreHref, summary: m.description },
+    ...m.links.map((l) => ({
+      title: l.label,
+      category: m.navLabel,
+      href: l.href,
+      summary: `${m.navLabel} — ${l.label}`,
+    })),
+  ]),
+  ...CURRENT_FAMILIES_LINKS.map((l) => ({
+    title: l.label,
+    category: 'Current Families',
+    href: l.href,
+    summary: `Resources for current BFC families: ${l.label}`,
+  })),
+  ...[...UTILITY_LEFT_LINKS, ...UTILITY_RIGHT_LINKS].map((l) => ({
+    title: l.label,
+    category: 'Quick Links',
+    href: l.href,
+    summary: `Quick access: ${l.label}`,
+  })),
+];
+
+const seenHrefs = new Set(navItems.map((i) => i.href.toLowerCase()));
+const extraSubpageItems = Object.entries(subpagesRaw as Record<string, RawPage>)
+  .filter(([slug]) => !seenHrefs.has(`/${slug.toLowerCase()}`))
+  .map(([slug, p]) => ({
+    title: (p.title || slug).replace(/\s*\|.*$/, ''),
+    category: 'School Directory & Pages',
+    href: `/${slug}`,
+    summary: p.banner?.description || `Bishop Foley Catholic page: ${(p.title || slug).replace(/\s*\|.*$/, '')}`,
+  }));
+
+const allSearchItems = [...navItems, ...extraSubpageItems];
+---
+
+<BaseLayout title="Search | Bishop Foley Catholic High School">
+  <PageBanner
+    title="Search BFC"
+    description="Search pages, academic departments, athletics, student clubs, and parent resources."
+    background="/images/cache/7429702240f68f1d85da8c36c2049769.jpg"
+  />
+
+  <div class="contentArea contentAreaLarge _bg-white content-style">
+    <div class="contentAreaWrap">
+      <div class="container">
+        <form id="pageSearchForm" action="/search" method="GET" style="max-width: 680px; margin: 0 auto 36px;">
+          <div style="display: flex; gap: 10px;">
+            <input
+              id="searchPageInput"
+              type="text"
+              name="q"
+              placeholder="Search Bishop Foley Catholic..."
+              aria-label="Search query"
+              style="flex: 1; padding: 12px 16px; border: 2px solid #D59F0F; border-radius: 6px; font-size: 16px;"
+            />
+            <button type="submit" class="btn btnYellow btnRounded medium" style="border: none; padding: 12px 28px; cursor: pointer;">
+              Search
+            </button>
+          </div>
+        </form>
+
+        <p id="searchSummary" style="text-align: center; margin-bottom: 24px; color: #495057;"></p>
+
+        <div id="searchResultsGrid" class="threeCol row">
+          {allSearchItems.map((item) => (
+            <div class="threeColItem col-lg-4 col-md-6 _mb-20 bfc-search-card" data-search-text={`${item.title} ${item.category} ${item.summary}`.toLowerCase()}>
+              <div style="border: 1px solid #E0E0E0; border-top: 3px solid #D59F0F; padding: 20px; height: 100%; background: #FAF9F7;">
+                <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #034C8C; margin-bottom: 6px;">
+                  <strong>{item.category}</strong>
+                </p>
+                <h4 style="margin-bottom: 8px;">
+                  <a href={item.href}>{item.title}</a>
+                </h4>
+                <p style="font-size: 14px; color: #4D4D4D; margin-bottom: 12px;">{item.summary}</p>
+                <a href={item.href} style="font-weight: 700; color: #D59F0F;">Open Page →</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Subfooter variant="general" />
+
+  <script>
+    function runSearchFilter() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim();
+      const input = document.getElementById('searchPageInput') as HTMLInputElement | null;
+      const summary = document.getElementById('searchSummary');
+      const cards = Array.from(document.querySelectorAll('.bfc-search-card')) as HTMLElement[];
+      if (input && q) input.value = q;
+      const lower = q.toLowerCase();
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const hay = card.dataset.searchText || '';
+        const match = !lower || hay.includes(lower);
+        card.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+      });
+      if (summary) {
+        summary.textContent = q
+          ? `Showing ${visibleCount} result(s) for "${q}"`
+          : `Showing all ${visibleCount} Bishop Foley Catholic directory pages`;
+      }
+    }
+    runSearchFilter();
+  </script>
+</BaseLayout>

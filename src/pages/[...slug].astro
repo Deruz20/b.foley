@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Subfooter from '../components/Subfooter.astro';
+import InteriorStructuredSection, { type StructuredSection } from '../components/InteriorStructuredSection.astro';
+import subpagesRaw from '../data/subpages.json';
+
+interface PageEntry {
+  mode: 'rich-html' | 'structured';
+  title: string;
+  banner: {
+    title: string;
+    description?: string;
+    background: string;
+  } | null;
+  sections: (string | StructuredSection)[];
+  hasSubfooter: boolean;
+}
+
+export function getStaticPaths() {
+  const reserved = new Set(['', 'calendar', 'contact-us', 'search', 'support', 'admissions-portal']);
+  const paths: { params: { slug: string }; props: { pageData: PageEntry; routeSlug: string } }[] = [];
+
+  for (const [slug, pageData] of Object.entries(subpagesRaw as Record<string, PageEntry>)) {
+    const clean = slug.replace(/^\/+|\/+$/g, '');
+    if (!clean || reserved.has(clean.toLowerCase())) continue;
+    paths.push({
+      params: { slug: clean },
+      props: { pageData, routeSlug: clean },
+    });
+  }
+  return paths;
+}
+
+const { pageData } = Astro.props;
+const pageTitle = pageData.title.includes('Bishop Foley')
+  ? pageData.title
+  : `${pageData.title} | Bishop Foley Catholic High School`;
+---
+
+<BaseLayout title={pageTitle}>
+  {pageData.banner && (
+    <PageBanner
+      title={pageData.banner.title}
+      description={pageData.banner.description}
+      background={pageData.banner.background}
+    />
+  )}
+
+  {pageData.mode === 'rich-html' ? (
+    (pageData.sections as string[]).map((htmlBlock) => (
+      <div class="mwPageBlock Include">
+        <div class="blockContents" set:html={htmlBlock} />
+      </div>
+    ))
+  ) : (
+    <>
+      {!pageData.banner && !(pageData.sections[0] as StructuredSection | undefined)?.cls?.includes('_bg-black') && (
+        <div class="contentArea contentAreaLarge _bg-black content-style" style="min-height: 118px; padding: 0;"></div>
+      )}
+      {(pageData.sections as StructuredSection[]).map((sec) => (
+        <InteriorStructuredSection section={sec} />
+      ))}
+    </>
+  )}
+
+  {pageData.hasSubfooter && <Subfooter variant="general" />}
+</BaseLayout>
+
+<style is:global>
+  .bfc-cards-grid .carouselItem {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: #ffffff;
+    color: #222;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bfc-cards-grid .carouselHeader {
+    position: relative;
+  }
+  .bfc-cards-grid .carouselImg {
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+  }
+  .bfc-cards-grid .carouselOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.08));
+  }
+  .bfc-cards-grid .carouselTitle {
+    position: absolute;
+    bottom: 14px;
+    left: 18px;
+    right: 18px;
+    color: #fff !important;
+    margin: 0;
+    font-size: 22px;
+  }
+  .bfc-cards-grid .carouselContent {
+    padding: 18px;
+    text-align: center;
+    background: #333;
+  }
+</style>
