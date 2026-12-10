@@ -195,7 +195,13 @@ function rewriteInternalHref(rawHref, pdfUrlMap) {
 
   try {
     const u = new URL(h, REF_ORIGIN);
-    if (!u.hostname.includes('bishopfoley.org')) return h;
+    const host = u.hostname.toLowerCase();
+    // Preserve external domains and bishopfoley subdomains (catalog., tour., give., etc.)
+    if (host !== 'bishopfoley.org' && host !== 'www.bishopfoley.org') return h;
+    // Map localized perspective videos when legacy /files/galleries/*_foleyfamily.mp4 appears
+    if (/oc_foleyfamily\.mp4$/i.test(u.pathname)) return '/videos/OC_Choose.mp4';
+    if (/cb_foleyfamily\.mp4$/i.test(u.pathname)) return '/videos/CB_Choose.mp4';
+    if (/bb_foleyfamily\.mp4$/i.test(u.pathname)) return '/videos/BB_Choose.mp4';
     // Check if it's an image popup link
     if (/\.(png|jpe?g|gif|webp|svg)$/i.test(u.pathname)) {
       const imgT = getLocalImgTarget(h);
@@ -207,6 +213,12 @@ function rewriteInternalHref(rawHref, pdfUrlMap) {
     let clean = u.pathname.replace(/\/+$/, '') || '/';
     clean = clean.replace(/\.html?$/i, '') || '/';
     clean = clean.toLowerCase();
+    // Resolve legacy query-parameter department routes accurately
+    if (clean === '/apps/departments/index.jsp') {
+      const showParam = (u.searchParams.get('show') || '').toUpperCase();
+      return showParam === 'CLU' ? '/extracurricular-activities' : '/academics-departments';
+    }
+    if (clean === '/apps/pages/athletics') return '/athletics';
     return `${clean}${u.search}${u.hash}`;
   } catch {
     return h;

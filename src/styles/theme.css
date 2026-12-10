@@ -7673,41 +7673,40 @@ home newsletter styles
     width: min(1060px, calc(100vw - 32px));
     max-width: 1060px;
     z-index: 600;
+    pointer-events: none;
+  }
+  .megaMenu > div {
+    pointer-events: auto;
   }
   .mmInner {
     display: flex;
     align-items: stretch;
     justify-content: flex-start;
-    min-height: 360px;
-    background: #ffffff;
+    height: 370px;
+    background: #FAF9F7;
   }
   .mmMenuWrap {
     flex: 0 0 26%;
     width: 26%;
     min-width: 215px;
-    height: auto;
-    min-height: 360px;
+    height: 370px;
     padding: 24px 0;
     background: #FAF9F7;
   }
   .mmContentWrap {
     flex: 1 1 auto;
     width: auto;
-    height: auto;
-    min-height: 360px;
+    height: 370px;
     padding: 30px clamp(20px, 2.8vw, 44px);
-    background: #FAF9F7;
   }
   .mmContentImage {
     flex: 0 0 285px;
     width: 285px;
-    height: auto;
-    min-height: 360px;
+    height: 370px;
     padding: 28px 28px 28px 0;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    background: #FAF9F7;
   }
   .mmContentImage p {
     margin-bottom: 0;
@@ -7727,9 +7726,26 @@ home newsletter styles
     object-fit: cover;
     display: block;
   }
+  /* Preserve live slideUp/slideDown height collapse & directional glide */
   .mma, .mmb, .mmc, .mmd, .mme, .mmf, .mmg, .mmh {
-    height: auto;
-    min-height: 360px;
+    display: none;
+    height: 370px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  @keyframes mmSlideFromRight {
+    from { opacity: 0.45; transform: translateX(22px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes mmSlideFromLeft {
+    from { opacity: 0.45; transform: translateX(-22px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .megaMenu > div.mm-dir-ltr .mmInner {
+    animation: mmSlideFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .megaMenu > div.mm-dir-rtl .mmInner {
+    animation: mmSlideFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .mma .mmContentWrap p a,
   .mmd .mmContentWrap p a {

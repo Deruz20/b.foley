@@ -1,24 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageBanner from '../components/PageBanner.astro';
 import CalendarWidget from '../components/CalendarWidget.astro';
 import { ATHLETICS_CALENDAR_EVENTS } from '../data/home';
 ---
 
 <BaseLayout title="Athletics Calendar | Bishop Foley Catholic High School">
-  <PageBanner
-    title="Athletics Calendar"
-    description="Venture athletic schedules, varsity games, and tournament events at Bishop Foley Catholic High School."
-    background="/images/cache/e9b3ccc0068136dacd3707de87981dbc.jpg"
-  />
+  <div class="mwPageBlock Include">
+    <div class="blockContents">
+      <div class="contentArea contentAreaLarge _bg-black content-style">
+        <div class="contentAreaWrap">
+          <div class="container">
+            <div class="mwPageArea"><div class="Clear"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="mwPageBlock Include">
     <div class="blockContents">
-      <div class="contentArea contentAreaLarge _bg-black content-style" style="padding: 40px 0 20px;">
-        <div class="container">
-          <p style="text-align: center; color: #eaeaea; max-width: 720px; margin: 0 auto;">
-            For official daily game scores, rosters, and field locations, visit <a href="https://www.bfcathletics.com/" target="_blank" rel="noopener noreferrer" style="color: #D59F0F; font-weight: 700;">bfcathletics.com</a>.
-          </p>
+      <div class="contentArea contentAreaLarge _bg-transparent content-style">
+        <div class="contentAreaWrap">
+          <div class="container">
+            <div class="mwPageArea">
+              <div class="mwPageBlock Content">
+                <div class="blockContents">
+                  <h2 style="text-align: center;">Athletics Department Calendar</h2>
+                </div>
+              </div>
+              <div class="mwPageBlock Content">
+                <div class="blockContents">
+                  <p style="text-align: center;">
+                    To view the School Calendar,&nbsp;<a href="/calendar">click here</a>.
+                  </p>
+                </div>
+              </div>
+              <div class="mwPageBlock Embed">
+                <div class="blockContents">
+                  <div class="Container">
+                    <CalendarWidget title="Athletics Calendar" events={ATHLETICS_CALENDAR_EVENTS} />
+                  </div>
+                </div>
+              </div>
+              <div class="Clear"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -27,15 +53,36 @@ import { ATHLETICS_CALENDAR_EVENTS } from '../data/home';
   <div class="mwPageBlock Include">
     <div class="blockContents">
       <div class="contentArea contentAreaLarge _bg-white content-style">
-        <div class="container">
-          <h2 style="text-align: center; margin-bottom: 12px;">Upcoming Venture Athletics Schedule</h2>
-          <p style="text-align: center; color: #555; margin-bottom: 28px;">
-            Volleyball, Football, Boys Soccer, Cross Country, and Varsity matchups.
-          </p>
-          <CalendarWidget title="Athletics Calendar" events={ATHLETICS_CALENDAR_EVENTS} />
-          <div class="_mt-30 _d-flex _justify-content-center _flex-wrap" style="gap: 14px;">
-            <a href="/athletics" class="btn btnYellow btnRounded medium">Explore Venture Athletics</a>
-            <a href="/calendar" class="btn btnYellow btnOutline btnRounded medium">View Combined School &amp; Athletics Calendar</a>
+        <div class="contentAreaWrap">
+          <div class="container">
+            <div class="mwPageArea">
+              <div class="mwPageBlock Content">
+                <div class="blockContents">
+                  <h3 style="text-align: center;">Where will you venture to next?</h3>
+                </div>
+              </div>
+              <div class="mwPageBlock Include">
+                <div class="blockContents">
+                  <div class="quickMenuHolder">
+                    <h5>Quick Menu</h5>
+                    <div class="qmHolder">
+                      <div class="mwPageBlock Menu">
+                        <div class="blockContents">
+                          <ul>
+                            <li class="no-children"><a href="/extracurricular-activities"><span class="Title">Extracurricular Activities</span></a></li>
+                            <li class="no-children"><a href="/student-parent-handbook"><span class="Title">Student Handbook</span></a></li>
+                            <li class="no-children"><a href="/honor-code"><span class="Title">Honor Code</span></a></li>
+                            <li class="no-children"><a href="/performing-visual-arts"><span class="Title">Arts</span></a></li>
+                            <li class="no-children"><a href="/spirit-shop"><span class="Title">Spirit Shop</span></a></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="Clear"></div>
+            </div>
           </div>
         </div>
       </div>

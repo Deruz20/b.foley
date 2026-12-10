@@ -17,7 +17,8 @@ export function initSiteInteractions(): void {
   handleScroll();
   window.addEventListener('scroll', handleScroll, { passive: true });
 
-  // 2. MegaMenu hover/keyboard behavior (matches script.js menuMap)
+  // 2. MegaMenu hover/keyboard behavior with authentic live slideUp/slideDown + directional sweep
+  const menuOrder = ['mmaa', 'mmbb', 'mmcc', 'mmdd', 'mmee', 'mmff', 'mmhh'];
   const menuMap: Record<string, string> = {
     mmaa: 'mma',
     mmbb: 'mmb',
@@ -27,16 +28,34 @@ export function initSiteInteractions(): void {
     mmff: 'mmf',
     mmhh: 'mmh',
   };
+  const allDropdownsSel = '.mma, .mmb, .mmc, .mmd, .mme, .mmf, .mmg, .mmh';
   const megaMenuEl = document.querySelector('.megaMenu') as HTMLElement | null;
+  const jqGlobal = (window as unknown as {
+    jQuery?: (sel: unknown) => {
+      not: (s: unknown) => { stop: (a?: boolean, b?: boolean) => { removeClass: (c: string) => { slideUp: (d: number) => void } } };
+      stop: (a?: boolean, b?: boolean) => {
+        removeClass: (c: string) => { slideUp: (d: number) => void };
+        addClass: (c: string) => { slideDown: (d: number) => void };
+      };
+    };
+  }).jQuery;
   let closeTimer: number | null = null;
+  let activeMenuIdx = -1;
 
   const hideMegaMenus = () => {
     if (!megaMenuEl) return;
-    megaMenuEl.style.display = 'none';
-    Object.values(menuMap).forEach((panelCls) => {
-      const p = megaMenuEl.querySelector(`.${panelCls}`) as HTMLElement | null;
-      if (p) p.style.display = 'none';
-    });
+    activeMenuIdx = -1;
+    if (jqGlobal) {
+      jqGlobal(allDropdownsSel).stop(true, true).removeClass('active mm-dir-ltr mm-dir-rtl').slideUp(320);
+    } else {
+      Object.values(menuMap).forEach((panelCls) => {
+        const p = megaMenuEl.querySelector(`.${panelCls}`) as HTMLElement | null;
+        if (p) {
+          p.classList.remove('active', 'mm-dir-ltr', 'mm-dir-rtl');
+          p.style.display = 'none';
+        }
+      });
+    }
     document.querySelectorAll('.headerMenu .Menu a').forEach((a) => a.classList.remove('mm-open'));
   };
 
@@ -46,21 +65,45 @@ export function initSiteInteractions(): void {
       window.clearTimeout(closeTimer);
       closeTimer = null;
     }
-    megaMenuEl.style.display = 'block';
-    Object.values(menuMap).forEach((panelCls) => {
-      const p = megaMenuEl.querySelector(`.${panelCls}`) as HTMLElement | null;
-      if (p) p.style.display = 'none';
-    });
     const targetCls = menuMap[triggerCls];
-    const target = megaMenuEl.querySelector(`.${targetCls}`) as HTMLElement | null;
-    if (target) target.style.display = 'block';
+    const targetSel = `.${targetCls}`;
+    const target = megaMenuEl.querySelector(targetSel) as HTMLElement | null;
+    const nextIdx = menuOrder.indexOf(triggerCls);
+    const dirCls = activeMenuIdx !== -1 && nextIdx !== activeMenuIdx ? (nextIdx > activeMenuIdx ? 'mm-dir-ltr' : 'mm-dir-rtl') : '';
+    activeMenuIdx = nextIdx;
+
+    megaMenuEl.style.display = 'block';
+    if (target) {
+      target.classList.remove('mm-dir-ltr', 'mm-dir-rtl');
+      if (dirCls) {
+        void target.offsetWidth;
+        target.classList.add(dirCls);
+      }
+    }
+
+    if (jqGlobal) {
+      jqGlobal(allDropdownsSel).not(targetSel).stop(true, true).removeClass('active mm-dir-ltr mm-dir-rtl').slideUp(360);
+      jqGlobal(targetSel).stop(true, true).addClass('active').slideDown(360);
+    } else {
+      Object.values(menuMap).forEach((panelCls) => {
+        const p = megaMenuEl.querySelector(`.${panelCls}`) as HTMLElement | null;
+        if (p && panelCls !== targetCls) {
+          p.classList.remove('active', 'mm-dir-ltr', 'mm-dir-rtl');
+          p.style.display = 'none';
+        }
+      });
+      if (target) {
+        target.classList.add('active');
+        target.style.display = 'block';
+      }
+    }
     document.querySelectorAll('.headerMenu .Menu a').forEach((a) => a.classList.remove('mm-open'));
     triggerLink?.classList.add('mm-open');
   };
 
   const scheduleHideMegaMenu = () => {
     if (closeTimer) window.clearTimeout(closeTimer);
-    closeTimer = window.setTimeout(hideMegaMenus, 120);
+    closeTimer = window.setTimeout(hideMegaMenus, 180);
   };
 
   Object.keys(menuMap).forEach((triggerCls) => {
@@ -70,8 +113,7 @@ export function initSiteInteractions(): void {
     el.addEventListener('focus', () => openMegaMenu(triggerCls, el));
     el.addEventListener('click', (e) => {
       const targetPanel = megaMenuEl?.querySelector(`.${menuMap[triggerCls]}`) as HTMLElement | null;
-      const isOpen = megaMenuEl?.style.display === 'block' && targetPanel?.style.display === 'block';
-      // On touch or closed state (without hover), open MegaMenu first; second click navigates
+      const isOpen = targetPanel?.classList.contains('active');
       if (!isOpen && window.matchMedia('(hover: none)').matches) {
         e.preventDefault();
         openMegaMenu(triggerCls, el);
@@ -89,6 +131,16 @@ export function initSiteInteractions(): void {
     });
     megaMenuEl.addEventListener('mouseleave', scheduleHideMegaMenu);
   }
+
+  document
+    .querySelectorAll(
+      '.contentArea, .headerLogo, .subfooter, .footerWrap, .videoBannerWrap, .homeBannerWrap, .headerUtilityBar, .utilityBarSearch, .pageBannerSimple, .tabs'
+    )
+    .forEach((zone) => {
+      zone.addEventListener('mouseenter', () => {
+        if (activeMenuIdx !== -1) hideMegaMenus();
+      });
+    });
 
   // 3. Current Families dropdown accessibility (CSS :hover already works, click/focus enhances)
   const cfDropdown = document.querySelector('.utilityBarDropDown > ul > li');
@@ -744,32 +796,183 @@ export function initSiteInteractions(): void {
     });
   });
 
-  // Immediately reveal in-viewport AOS blocks cleanly without lag
-  window.setTimeout(() => {
-    document.querySelectorAll('[data-aos]').forEach((el) => el.classList.add('aos-animate'));
-  }, 150);
+  // 12. Authentic AOS, ScrollMagic + GSAP Stacking Cards (.imgCardGallery), .two reveal & Smooth Anchor Scroll
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const winAnim = window as unknown as {
+    AOS?: { init: (opts?: Record<string, unknown>) => void };
+    ScrollMagic?: {
+      Controller: new () => unknown;
+      Scene: new (opts: Record<string, unknown>) => {
+        setTween: (el: unknown, vars: Record<string, unknown>) => { addTo: (c: unknown) => { offset: (n: number) => { duration: (d: number) => void } } };
+      };
+    };
+    gsap?: unknown;
+    jQuery?: unknown;
+  };
 
-  // 12. Lightweight AOS scroll reveal without invisible traps
-  const aosEls = document.querySelectorAll('[data-aos]');
-  if (aosEls.length) {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      aosEls.forEach((el) => el.classList.add('aos-animate'));
-    } else {
-      const aosObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('aos-animate');
-              aosObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: '200px 0px', threshold: 0.01 }
-      );
-      aosEls.forEach((el) => aosObserver.observe(el));
-    }
+  if (winAnim.AOS && !prefersReducedMotion) {
+    winAnim.AOS.init({ duration: 700, once: false, offset: 80 });
+  } else {
+    document.querySelectorAll('[data-aos]').forEach((el) => el.classList.add('aos-animate'));
   }
+
+  // Exact live ScrollMagic + GSAP stacking card gallery (e.g. /about-bfc)
+  if (!prefersReducedMotion && winAnim.ScrollMagic && winAnim.gsap && typeof winAnim.jQuery === 'function') {
+    const $jq = winAnim.jQuery as (sel: unknown, ctx?: unknown) => {
+      length: number;
+      [idx: number]: HTMLElement;
+      addClass: (c: string) => void;
+      each: (fn: (idx: number, el: HTMLElement) => void) => void;
+      not: (s: unknown) => { css: (props: Record<string, unknown>) => void };
+      css: (props: Record<string, unknown>) => void;
+      offset: () => { top: number };
+      height: () => number;
+    };
+    const smController = new winAnim.ScrollMagic.Controller();
+    const pushBackDistance = 40;
+
+    document.querySelectorAll('.imgCardGallery').forEach((galleryEl) => {
+      const $items = $jq('.imgCardGalleryItem', galleryEl);
+      if ($items.length < 2) return;
+      const lastIndex = $items.length - 1;
+      const $firstItem = $jq($items[0]);
+      const $lastItem = $jq($items[lastIndex]);
+      $firstItem.addClass('first-item');
+      $lastItem.addClass('last-item');
+
+      const getHeaderOffset = () => ($jq('.headerWrap').height() || 115) + pushBackDistance;
+
+      const setSticky = () => {
+        $items.not($lastItem).css({
+          position: 'sticky',
+          top: `${getHeaderOffset()}px`,
+        });
+      };
+
+      const scenes: Array<{
+        current: HTMLElement;
+        getOffset: () => number;
+        getDuration: () => number;
+        pushBack?: { offset: (n: number) => { duration: (d: number) => void } };
+        pushHidden?: { offset: (n: number) => { duration: (d: number) => void } };
+        lastScene?: { offset: (n: number) => { duration: (d: number) => void } };
+      }> = [];
+
+      $items.each((index, currentEl) => {
+        const $current = $jq(currentEl);
+        const $prev = index > 0 ? $jq($items[index - 1]) : null;
+        const $prevWrap = $prev ? $jq('.imgCardGalleryItemWrap', $prev) : null;
+        const $prevPrev = index > 1 ? $jq($items[index - 2]) : null;
+        const $prevPrevWrap = $prevPrev ? $jq('.imgCardGalleryItemWrap', $prevPrev) : null;
+
+        const getOffset = () => {
+          if (!$prev) return 0;
+          const b = $prev.height();
+          const c = $current.offset().top;
+          return c - b - getHeaderOffset();
+        };
+        const getDuration = () => Math.max(1, $current.height());
+
+        let pushBack: { offset: (n: number) => { duration: (d: number) => void } } | undefined;
+        let pushHidden: { offset: (n: number) => { duration: (d: number) => void } } | undefined;
+        let lastScene: { offset: (n: number) => { duration: (d: number) => void } } | undefined;
+
+        if (index !== lastIndex && $prev && $prevWrap && $prevWrap.length) {
+          pushBack = new winAnim.ScrollMagic!.Scene({
+            triggerHook: 0,
+            offset: getOffset(),
+            duration: getDuration(),
+            reverse: true,
+          })
+            .setTween($prevWrap, { opacity: 0.5, scale: 0.95, y: -pushBackDistance })
+            .addTo(smController);
+        }
+
+        if ($prevPrev && $prevPrevWrap && $prevPrevWrap.length) {
+          pushHidden = new winAnim.ScrollMagic!.Scene({
+            triggerHook: 0,
+            offset: getOffset(),
+            duration: getDuration() / 3,
+            reverse: true,
+          })
+            .setTween($prevPrevWrap, { opacity: 0 })
+            .addTo(smController);
+        }
+
+        if (index === lastIndex && $prev && $prevWrap && $prevWrap.length) {
+          lastScene = new winAnim.ScrollMagic!.Scene({
+            triggerHook: 0,
+            offset: getOffset() + getDuration() / 3,
+            duration: getDuration() / 2,
+            reverse: true,
+          })
+            .setTween($prevWrap, { opacity: 0, scale: 0.95, y: -pushBackDistance })
+            .addTo(smController);
+        }
+
+        scenes.push({ current: currentEl, getOffset, getDuration, pushBack, pushHidden, lastScene });
+      });
+
+      setSticky();
+
+      let resizeTimer: number | null = null;
+      window.addEventListener('resize', () => {
+        if (resizeTimer) window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          scenes.forEach((s) => {
+            s.current.style.position = '';
+            s.current.style.top = '';
+          });
+          scenes.forEach((s) => {
+            s.pushBack?.offset(s.getOffset()).duration(s.getDuration());
+            s.pushHidden?.offset(s.getOffset()).duration(s.getDuration() / 3);
+            s.lastScene?.offset(s.getOffset() + s.getDuration() / 2.5).duration(s.getDuration() / 2.5);
+          });
+          setSticky();
+        }, 250);
+      });
+    });
+  }
+
+  // .two scroll active class (matches script.js illyal)
+  const checkTwoReveals = () => {
+    document.querySelectorAll('.two').forEach((el) => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight - 150) el.classList.add('active');
+      else el.classList.remove('active');
+    });
+  };
+  window.addEventListener('scroll', checkTwoReveals, { passive: true });
+  checkTwoReveals();
+
+  // Smooth #anchor scroll with fixed header offset (matches script.js scrollToAnchor)
+  const scrollToHashId = (id: string) => {
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const headerOffset = window.innerWidth < 1300 ? 80 : 142;
+    const y = target.getBoundingClientRect().top + window.scrollY - headerOffset - 50;
+    window.scrollTo({ top: Math.max(0, y), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  };
+  if (window.location.hash && window.location.hash.length > 1) {
+    window.setTimeout(() => scrollToHashId(window.location.hash.slice(1)), 120);
+  }
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href') || '';
+      if (href === '#' || href.startsWith('#!')) return;
+      try {
+        const u = new URL(link.href, window.location.origin);
+        if (u.pathname === window.location.pathname && u.origin === window.location.origin && u.hash.length > 1) {
+          const targetId = u.hash.slice(1);
+          if (document.getElementById(targetId)) {
+            e.preventDefault();
+            scrollToHashId(targetId);
+          }
+        }
+      } catch {}
+    });
+  });
 
   // 13. Global Escape & Keyboard activation
   document.addEventListener('keydown', (e) => {
