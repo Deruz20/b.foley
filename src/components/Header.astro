@@ -137,7 +137,12 @@ import {
                     <ul>
                       {MEGA_MENUS.map((panel) => (
                         <li>
-                          <a href={panel.learnMoreHref} class={panel.triggerClass}>
+                          <a
+                            href="#"
+                            class={panel.triggerClass}
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                          >
                             {panel.navLabel}
                           </a>
                         </li>

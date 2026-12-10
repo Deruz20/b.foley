@@ -56,7 +56,10 @@ export function initSiteInteractions(): void {
         }
       });
     }
-    document.querySelectorAll('.headerMenu .Menu a').forEach((a) => a.classList.remove('mm-open'));
+    document.querySelectorAll('.headerMenu .Menu a').forEach((a) => {
+      a.classList.remove('mm-open');
+      a.setAttribute('aria-expanded', 'false');
+    });
   };
 
   const openMegaMenu = (triggerCls: string, triggerLink?: Element) => {
@@ -97,8 +100,14 @@ export function initSiteInteractions(): void {
         target.style.display = 'block';
       }
     }
-    document.querySelectorAll('.headerMenu .Menu a').forEach((a) => a.classList.remove('mm-open'));
-    triggerLink?.classList.add('mm-open');
+    document.querySelectorAll('.headerMenu .Menu a').forEach((a) => {
+      a.classList.remove('mm-open');
+      a.setAttribute('aria-expanded', 'false');
+    });
+    if (triggerLink) {
+      triggerLink.classList.add('mm-open');
+      triggerLink.setAttribute('aria-expanded', 'true');
+    }
   };
 
   const scheduleHideMegaMenu = () => {
@@ -112,11 +121,14 @@ export function initSiteInteractions(): void {
     el.addEventListener('mouseenter', () => openMegaMenu(triggerCls, el));
     el.addEventListener('focus', () => openMegaMenu(triggerCls, el));
     el.addEventListener('click', (e) => {
+      // Top-level category links act purely as MegaMenu triggers (href="#")
+      if (el.getAttribute('href') === '#') e.preventDefault();
       const targetPanel = megaMenuEl?.querySelector(`.${menuMap[triggerCls]}`) as HTMLElement | null;
       const isOpen = targetPanel?.classList.contains('active');
-      if (!isOpen && window.matchMedia('(hover: none)').matches) {
-        e.preventDefault();
+      if (!isOpen) {
         openMegaMenu(triggerCls, el);
+      } else if (window.matchMedia('(hover: none)').matches) {
+        hideMegaMenus();
       }
     });
     el.addEventListener('mouseleave', scheduleHideMegaMenu);
@@ -974,7 +986,70 @@ export function initSiteInteractions(): void {
     });
   });
 
-  // 13. Global Escape & Keyboard activation
+  // 13. Timed Promotional Popups (.popupAdv — e.g. /alumni newsletter & /performing-visual-arts scholarship)
+  const popupAdvEl = document.querySelector('.popupAdv') as HTMLElement | null;
+  const closeAdvPopups: Array<() => void> = [];
+  if (popupAdvEl) {
+    const slugKey = (window.location.pathname.replace(/\/+$/, '') || 'home').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+    const cookieName = `bfc_popup_${slugKey}`;
+    const delaySec = parseInt(document.querySelector('.popupAdvEdTime .Container')?.textContent?.trim() || '', 10);
+    const delayMs = Number.isFinite(delaySec) && delaySec >= 0 ? delaySec * 1000 : 3000;
+    const expiryDays = parseInt(document.querySelector('.popupAdvEdCookies .Container')?.textContent?.trim() || '', 10);
+    const persistDays = Number.isFinite(expiryDays) && expiryDays > 0 ? expiryDays : 7;
+
+    const getPopupCookie = (name: string) => {
+      const prefix = `${name}=`;
+      for (const raw of document.cookie.split(';')) {
+        const c = raw.trim();
+        if (c.startsWith(prefix)) return c.slice(prefix.length);
+      }
+      return '';
+    };
+    const setPopupCookie = (name: string, val: string, days: number) => {
+      const d = new Date();
+      d.setTime(d.getTime() + days * 86400000);
+      document.cookie = `${name}=${val};expires=${d.toUTCString()};path=/`;
+    };
+    const openAdvPopup = () => {
+      document.body.classList.add('popupAdv-active');
+      popupAdvEl.style.display = 'block';
+      window.requestAnimationFrame(() => popupAdvEl.classList.add('active'));
+    };
+    const closeAdvPopup = () => {
+      document.body.classList.remove('popupAdv-active');
+      popupAdvEl.classList.remove('active');
+      window.setTimeout(() => {
+        if (!popupAdvEl.classList.contains('active')) popupAdvEl.style.display = 'none';
+      }, 240);
+      setPopupCookie(cookieName, 'closed', persistDays);
+    };
+    closeAdvPopups.push(closeAdvPopup);
+
+    popupAdvEl.querySelectorAll('.popupAdvClose, .popupAdvOverlay').forEach((closer) => {
+      closer.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeAdvPopup();
+      });
+    });
+    document.querySelectorAll('.popupAdvEdBtn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openAdvPopup();
+      });
+    });
+    document.querySelectorAll('.popupAdvEdReset').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.cookie = `${cookieName}=;expires=Thu, 01 Jan 1970 00:00:01 GMT;path=/`;
+      });
+    });
+
+    if (getPopupCookie(cookieName) !== 'closed') {
+      window.setTimeout(openAdvPopup, delayMs);
+    }
+  }
+
+  // 14. Global Escape & Keyboard activation
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       hideMegaMenus();
@@ -982,6 +1057,7 @@ export function initSiteInteractions(): void {
       closeThankYouModal();
       closeLbModal();
       closeMobileMenu();
+      closeAdvPopups.forEach((fn) => fn());
     }
   });
 }
