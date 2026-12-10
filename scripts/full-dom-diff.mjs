@@ -189,7 +189,7 @@ async function fetchHtml(url) {
 async function startPreviewServer() {
   const proc = spawn('node', ['./node_modules/astro/bin/astro.mjs', 'preview', '--port', '4399', '--host', '127.0.0.1', '--ignore-lock'], {
     cwd: WORKSPACE,
-    stdio: ['ignore', 'pipe', 'pipe'],
+    stdio: 'ignore',
   });
   await new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('Preview server timeout')), 15000);

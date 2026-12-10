@@ -13,7 +13,7 @@ fs.mkdirSync(PROOF_DIR, { recursive: true });
 async function startPreviewServer() {
   const proc = spawn('node', ['./node_modules/astro/bin/astro.mjs', 'preview', '--port', '4399', '--host', '127.0.0.1', '--ignore-lock'], {
     cwd: WORKSPACE,
-    stdio: ['ignore', 'pipe', 'pipe'],
+    stdio: 'ignore',
   });
   await new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('Preview timeout')), 15000);
@@ -324,8 +324,8 @@ async function main() {
       page.on('pageerror', (e) => errs.push(`pageerror@${route}: ${e.message}`));
       page.on('console', (m) => { if (m.type() === 'error') errs.push(`console@${route}: ${m.text()}`); });
 
-      const resp = await page.goto(`${LOCAL_BASE}${route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
-      await page.waitForTimeout(700);
+      const resp = await page.goto(`${LOCAL_BASE}${route}`, { waitUntil: 'load', timeout: 30000 }).catch(() => null);
+      await page.waitForTimeout(1000);
       const status = resp?.status() || 0;
       const metrics = await page.evaluate(() => ({
         iw: window.innerWidth,
